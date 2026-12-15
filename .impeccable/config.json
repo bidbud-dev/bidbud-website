@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T20:32:35.007Z",
+        "reason": "Flagged blocks are the app window and its columns (a drawn screen whose rows sit flush by design) and full-width section grounds"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T20:32:35.014Z",
+        "reason": "The pulsing dot rule lives in the design kit stylesheet; no element on this page uses it"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T20:32:35.020Z",
+        "reason": "Card shadows carry a vertical offset on a light page; not a zero-offset glow"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T20:32:35.027Z",
+        "reason": "Sand ground halo is a kit style not used on this page (it uses the sky ground)"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T20:32:35.035Z",
+        "reason": "The repeating ticks on the clock track mark seconds: data, not decoration"
+      }
+    ]
+  }
+}
