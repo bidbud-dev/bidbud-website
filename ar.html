@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BidBud · تفضّل بالجلوس</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'IBM Plex Sans Arabic',Inter,system-ui,sans-serif;color:#2E3430;background:#FFFFFF}
+a{color:#3457F1}a:hover{color:#13294B}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;box-sizing:border-box}
+.pri{background:#3457F1;color:#FFFFFF}.pri:hover{background:#13294B;color:#FFFFFF}
+.blk{background:#070B0A;color:#FFFFFF}.blk:hover{background:#13294B;color:#FFFFFF}
+.nav a{color:#070B0A;text-decoration:none;font-weight:600;font-size:15px}.nav a:hover{color:#3457F1}
+.card{background:#FFFFFF;border:1px solid #E6E8E3;border-radius:20px;box-sizing:border-box}
+@keyframes stamp{0%{transform:rotate(-8deg) scale(1.9);opacity:0}60%{transform:rotate(-8deg) scale(.92);opacity:1}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+.stamp{transform:rotate(-8deg);animation:stamp .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fadein{animation:fadein .3s both}
+@media (prefers-reduced-motion:reduce){.stamp,.fadein{animation:none}}
+.foot a{color:#C9D3E6;text-decoration:none;font-size:14px}.foot a:hover{color:#FFFFFF}
+</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div dir="rtl" style="min-height:100vh">
+
+<header style="border-bottom:1px solid #E6E8E3;background:#FFFFFF">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px">
+<a href="/ar.html" aria-label="الصفحة الرئيسية لـ BidBud" dir="ltr" style="font-size:28px;font-weight:800;letter-spacing:-1px;text-decoration:none;color:#13294B">bid<span style="color:#0047BB">b</span>ud<span style="color:#0047BB">.</span></a>
+<nav class="nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px">
+<a href="/ar-how-it-works.html">كيف يعمل</a>
+<a href="/ar-faq.html">الأسئلة الشائعة</a>
+<a href="/ar-faq.html#support">الدعم</a>
+<a href="/" lang="en">English</a>
+<a href="#download" class="btn pri" style="color:#FFFFFF;min-height:44px">حمّل التطبيق</a>
+</nav>
+</div>
+</header>
+
+<section style="background:#3457F1;overflow:hidden">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding-top:80px;padding-bottom:80px">
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<p style="font-size:14px;font-weight:700;letter-spacing:1px;color:#FFFFFF"><span style="background:#F5B83D;color:#070B0A;border-radius:999px;padding:6px 12px">مزادات مباشرة · مقعد واحد يكفي</span></p>
+<h1 style="font-size:64px;line-height:1.05;font-weight:800;letter-spacing:0;color:#FFFFFF">تفضّل بالجلوس.</h1>
+<p style="font-size:20px;line-height:1.55;max-width:540px;color:#FFFFFF">منتجات جديدة عبر مزادات مباشرة. احجز مقعدك برسم صغير، وزايد مجاناً، وقرر كم تدفع. صاحب أعلى مزايدة وحده يدفع مزايدته.</p>
+<div id="download" style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#" class="btn blk" style="padding:10px 20px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M11 18h2"></path></svg><span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:11px;font-weight:500">حمّله من</span><span style="font-size:17px">App Store</span></span></a>
+<a href="#" class="btn blk" style="padding:10px 20px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3l13 9-13 9z"></path></svg><span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:11px;font-weight:500">احصل عليه من</span><span style="font-size:17px">Google Play</span></span></a>
+</div>
+<p style="font-size:14px;color:#FFFFFF">العربية والإنجليزية · 18+ · توصيل مجاني في كل لبنان</p>
+</div>
+<div style="flex:0 1 340px;min-width:280px;display:flex;justify-content:center;position:relative">
+<span aria-hidden="true" style="position:absolute;width:220px;height:220px;border-radius:50%;background:#F5B83D;top:-30px;left:-40px"></span>
+<span aria-hidden="true" style="position:absolute;width:180px;height:180px;border-radius:50%;background:#4FD1A5;bottom:-20px;right:-30px"></span>
+<span aria-hidden="true" style="position:absolute;width:70px;height:70px;border-radius:50%;background:#FF6B57;top:46%;right:-46px"></span>
+<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:14px">
+<div role="img" aria-label="{{t.aria}}" style="position:relative;width:320px;border-radius:44px;background:#070B0A;padding:12px;box-sizing:border-box">
+<div aria-hidden="true" style="position:relative;height:540px;border-radius:34px;background:#FFFFFF;overflow:hidden;padding:20px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span dir="ltr" style="font-size:20px;font-weight:800;color:#13294B;letter-spacing:-0.5px">bid<span style="color:#0047BB">b</span>ud<span style="color:#0047BB">.</span></span><span style="font-size:12px;font-weight:700;background:{{chipBg}};color:#070B0A;padding:4px 10px;border-radius:999px">{{chip}}</span></div>
+<div style="background:#F4F5F2;border-radius:18px;height:150px;flex:none;display:flex;align-items:center;justify-content:center"><img src="/images/ps5.png" alt="" style="height:130px;width:auto"></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><p style="font-size:17px;font-weight:700;color:#070B0A">PlayStation 5</p><p style="font-size:13px;color:#5E6660">{{t.shop}}</p></div>
+<sc-if value="{{showSeats}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#5E6660"><span>{{t.seatsTaken}}</span><span dir="ltr" style="font-weight:700;color:#070B0A">{{seatsLine}}</span></div>
+<div style="height:10px;border-radius:5px;background:#E6E8E3;overflow:hidden"><div style="height:10px;border-radius:5px;background:#3457F1;width:{{seatPct}};transition:width .25s"></div></div>
+<p style="font-size:14px;line-height:1.45;color:#2E3430;font-weight:600">{{fillNote}}</p>
+</div></sc-if>
+<sc-if value="{{showLive}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><p style="font-size:12px;color:#5E6660">{{bidLabel}}</p><p dir="ltr" style="font-size:30px;font-weight:800;color:#070B0A;letter-spacing:-1px">{{bid}}</p></div><div style="text-align:end"><p style="font-size:12px;font-weight:700;color:{{callColor}}">{{timerLabel}}</p><p dir="ltr" style="font-size:22px;font-weight:800;color:{{timerColor}}">{{timer}}</p></div></div>
+<div style="height:6px;border-radius:3px;background:#E6E8E3;overflow:hidden"><div style="height:6px;border-radius:3px;background:{{timerColor}};width:{{timerPct}}"></div></div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{feed}}" as="f" hint-placeholder-count="3"><div class="fadein" style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="flex:none;width:24px;height:24px;border-radius:12px;background:{{f.bg}};color:#070B0A;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{f.ini}}</span><span dir="ltr" style="flex:1;color:#2E3430">{{f.who}}</span><span dir="ltr" style="font-weight:700;color:#070B0A">{{f.amt}}</span></div></sc-for>
+</div>
+</div></sc-if>
+<div style="margin-top:auto;background:{{btnBg}};color:{{btnFg}};border-radius:14px;text-align:center;font-weight:700;padding:14px">{{btn}}</div>
+<sc-if value="{{showSold}}" hint-placeholder-val="{{false}}"><div class="fadein" style="position:absolute;inset:0;background:rgba(255,255,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center">
+<div class="stamp" style="border:5px solid #FF6B57;color:#E0442F;font-size:48px;font-weight:800;letter-spacing:4px;padding:4px 20px;border-radius:14px">{{t.sold}}</div>
+<p style="font-size:17px;font-weight:700;color:#070B0A">{{t.soldTo}} <span dir="ltr">lea.b · $174.70</span></p>
+<p style="font-size:14px;line-height:1.45;color:#2E3430">{{t.others}}</p>
+</div></sc-if>
+</div>
+</div>
+<p style="font-size:13px;color:#FFFFFF;position:relative">{{t.demo}}</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:48px;padding-bottom:48px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<div style="padding:24px;border-radius:20px;background:#F5B83D"><h3 style="font-size:17px">جديد ومختوم</h3><p style="margin-top:6px;font-size:15px;line-height:1.5;color:#070B0A">نشتريه من بائعين معتمدين، مع الإيصال الرسمي والرقم التسلسلي.</p></div>
+<div style="padding:24px;border-radius:20px;background:#4FD1A5"><h3 style="font-size:17px">المزايدة مجانية</h3><p style="margin-top:6px;font-size:15px;line-height:1.5;color:#070B0A">لا تدفع إلا رسم مقعدك، إلا إذا أصبح المنتج لك.</p></div>
+<div style="padding:24px;border-radius:20px;background:#B9A3FF"><h3 style="font-size:17px">مقعدك لا يضيع</h3><p style="margin-top:6px;font-size:15px;line-height:1.5;color:#070B0A">لم تكن صاحب أعلى مزايدة؟ اشترِ المنتج بسعر المتجر ناقص رسم مقعدك.</p></div>
+<div style="padding:24px;border-radius:20px;background:#FFC9A8"><h3 style="font-size:17px">توصيل مجاني</h3><p style="margin-top:6px;font-size:15px;line-height:1.5;color:#070B0A">عادةً خلال 1 إلى 3 أيام عمل بعد الدفع، في أي مكان في لبنان.</p></div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:48px;padding-bottom:64px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<div><h2 style="font-size:40px;font-weight:800;letter-spacing:-1px">كيف يعمل BidBud</h2><p style="margin-top:10px;font-size:18px">أربع خطوات من المقعد إلى باب بيتك.</p></div>
+<a href="/ar-how-it-works.html" style="font-weight:700;font-size:16px">اقرأ القواعد كاملة</a>
+</div>
+<ol style="list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<li class="card" style="padding:24px"><span style="width:36px;height:36px;border-radius:18px;background:#3457F1;color:#FFFFFF;font-weight:800;display:flex;align-items:center;justify-content:center">1</span><h3 style="font-size:19px;margin-top:8px">احجز مقعدك</h3><p style="margin-top:8px;font-size:15px;line-height:1.55">اختر غرفة. يُحجز رسم المقعد على بطاقتك دون اقتطاعه، إلى أن تمتلئ الغرفة.</p></li>
+<li class="card" style="padding:24px"><span style="width:36px;height:36px;border-radius:18px;background:#F5B83D;color:#070B0A;font-weight:800;display:flex;align-items:center;justify-content:center">2</span><h3 style="font-size:19px;margin-top:8px">الغرفة تمتلئ</h3><p style="margin-top:8px;font-size:15px;line-height:1.55">عند حجز آخر مقعد، تُقتطع رسوم المقاعد وتبدأ المزايدة خلال 24 ساعة، بين 10 صباحاً و10 مساءً.</p></li>
+<li class="card" style="padding:24px"><span style="width:36px;height:36px;border-radius:18px;background:#FF6B57;color:#070B0A;font-weight:800;display:flex;align-items:center;justify-content:center">3</span><h3 style="font-size:19px;margin-top:8px">زايد مباشرة</h3><p style="margin-top:8px;font-size:15px;line-height:1.55">ننبّهك قبل البدء بـ 5 دقائق. كل مزايدة ترفع السعر بخطوة صغيرة ثابتة. لن تكون متاحاً؟ فعّل «زايد عني».</p></li>
+<li class="card" style="padding:24px"><span style="width:36px;height:36px;border-radius:18px;background:#4FD1A5;color:#070B0A;font-weight:800;display:flex;align-items:center;justify-content:center">4</span><h3 style="font-size:19px;margin-top:8px">أصبح لك</h3><p style="margin-top:8px;font-size:15px;line-height:1.55">صاحب أعلى مزايدة يدفع خلال 24 ساعة ونوصله مجاناً. الباقون دفعوا ثمن مقعدهم فقط.</p></li>
+</ol>
+</section>
+
+<section style="background:#070B0A">
+<div class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+<div style="flex:2 1 440px;min-width:0;display:flex;flex-direction:column;gap:14px;justify-content:center">
+<p style="font-size:14px;font-weight:700;letter-spacing:1px;color:#8FB3FF">الأصلي فقط</p>
+<h2 style="font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-1px;color:#FFFFFF">جديد. مختوم. لك مقابل مقعد.</h2>
+<p style="font-size:18px;line-height:1.6;color:#E6E8E3;max-width:560px">هواتف وأجهزة ألعاب وذهب وبطاقات هدايا، نشتريها من بائعين معتمدين مع الإيصال الرسمي والرقم التسلسلي.</p>
+</div>
+<div style="flex:1 1 280px;min-width:0;background:#F5B83D;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:6px">
+<p style="font-size:15px;font-weight:700;color:#070B0A">المقاعد تبدأ من</p>
+<p style="font-size:88px;line-height:1;font-weight:800;letter-spacing:-3px;color:#070B0A">$5</p>
+<p style="font-size:22px;font-weight:800;color:#070B0A">بسعر زهيد جداً.</p>
+<p style="font-size:15px;line-height:1.5;color:#070B0A">احجز مقعدك برسم صغير، ثم زايد مجاناً.</p>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<div style="background:#8FB3FF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:220px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#070B0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path></svg><h3 style="font-size:20px;margin-top:auto">هواتف</h3><p style="font-size:15px;line-height:1.5;color:#070B0A">أحدث الطرازات، مختومة من المصنع، مع كفالة الشركة المصنّعة.</p></div>
+<div style="background:#B9A3FF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:220px;position:relative;overflow:hidden"><img src="/images/ps5.png" alt="جهاز ألعاب جديد" style="position:absolute;left:8px;top:8px;height:120px;width:auto"><span style="position:relative"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#070B0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><path d="M7 10v4M5 12h4M15 11h.01M18 13h.01"></path></svg></span><h3 style="font-size:20px;margin-top:auto;position:relative">أجهزة ألعاب</h3><p style="font-size:15px;line-height:1.5;color:#070B0A;position:relative">جديد في علبته، لم يُفتح قط.</p></div>
+<div style="background:#F5B83D;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:220px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#070B0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle></svg><h3 style="font-size:20px;margin-top:auto">ذهب</h3><p style="font-size:15px;line-height:1.5;color:#070B0A">ذهب أصلي عيار 21 من صاغة مرخّصين، مع شهادة عيار.</p></div>
+<div style="background:#FFC9A8;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:220px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#070B0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M3 11h18M12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"></path></svg><h3 style="font-size:20px;margin-top:auto">بطاقات هدايا</h3><p style="font-size:15px;line-height:1.5;color:#070B0A">صادرة مباشرة من العلامة التجارية، بقيمتها الكاملة.</p></div>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:64px;padding-bottom:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px">
+<div style="background:#070B0A;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:14px">
+<p style="font-size:14px;font-weight:700;color:#8FB3FF">ليس حظاً. سعرك أنت.</p>
+<h2 style="font-size:32px;font-weight:800;color:#FFFFFF;letter-spacing:0">BidBud ليس يانصيباً.</h2>
+<p style="font-size:17px;line-height:1.6;color:#E6E8E3">المنتج يذهب لمن يقبل أن يدفع أكثر، وأنت تقرر إلى أين تصل. زايد مجدداً كلما تجاوزك أحد، أو توقف عندما لا يعود السعر مناسباً لك.</p>
+</div>
+<div style="background:#4FD1A5;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:14px">
+<p style="font-size:14px;font-weight:700;color:#070B0A">زايد عني</p>
+<h2 style="font-size:32px;font-weight:800;letter-spacing:-0.5px">لن تكون متاحاً عند بدء المزايدة؟</h2>
+<p style="font-size:17px;line-height:1.6;color:#070B0A">حدّد سقفك بعد امتلاء الغرفة. نزايد عنك خطوة بخطوة، ولا نتجاوز سقفك أبداً. هو حجز على بطاقتك لا اقتطاع، ويُلغى إذا ذهب المنتج لغيرك.</p>
+</div>
+</section>
+
+<section class="wrap" style="padding-bottom:64px">
+<div style="background:#B9A3FF;border-radius:24px;padding:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+<div style="flex:1 1 360px;min-width:0"><p style="font-size:14px;font-weight:700;color:#070B0A">ادعُ صديقاً</p><h2 style="margin-top:8px;font-size:32px;font-weight:800;letter-spacing:-0.5px">خصم $5 عن كل صديق تدعوه</h2><p style="margin-top:8px;font-size:16px;color:#070B0A">يُحتسب عندما يدفع ثمن مقعده الأول. حتى 5 أصدقاء شهرياً.</p></div>
+<a href="#download" class="btn blk">حمّل التطبيق</a>
+</div>
+</section>
+
+<section style="background:#E3ECFF">
+<div class="wrap" style="padding-top:64px;padding-bottom:64px;display:flex;flex-wrap:wrap;gap:40px">
+<div style="flex:1 1 300px;min-width:0"><h2 style="font-size:40px;font-weight:800;letter-spacing:-1px">لديك أسئلة؟</h2><p style="margin-top:10px;font-size:18px;line-height:1.5">إجابات قصيرة عن أكثر ما يُسأل.</p><a href="/ar-faq.html" class="btn pri" style="margin-top:24px">اقرأ الأسئلة الشائعة</a></div>
+<div style="flex:2 1 480px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<details class="card" style="padding:20px"><summary style="font-weight:700;font-size:17px;color:#070B0A;cursor:pointer">هل أدفع لأزايد؟</summary><p style="margin-top:10px;font-size:15px;line-height:1.6">لا. تدفع رسم مقعد لتدخل الغرفة. المزايدة مجانية، وصاحب أعلى مزايدة وحده يدفع مزايدته الأخيرة.</p></details>
+<details class="card" style="padding:20px"><summary style="font-weight:700;font-size:17px;color:#070B0A;cursor:pointer">ماذا لو لم تمتلئ الغرفة؟</summary><p style="margin-top:10px;font-size:15px;line-height:1.6">رسم مقعدك محجوز فقط على بطاقتك، فلا يُقتطع شيء. ويمكنك مغادرة الغرفة في أي وقت قبل امتلائها.</p></details>
+<details class="card" style="padding:20px"><summary style="font-weight:700;font-size:17px;color:#070B0A;cursor:pointer">متى تبدأ المزايدة؟</summary><p style="margin-top:10px;font-size:15px;line-height:1.6">في وقت مفاجئ خلال 24 ساعة من امتلاء الغرفة، فقط بين 10 صباحاً و10 مساءً بتوقيت بيروت. ننبّهك قبلها بـ 5 دقائق.</p></details>
+</div>
+</div>
+</section>
+
+<footer style="background:#070B0A">
+<div class="wrap foot" style="padding-top:56px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
+<div style="flex:1 1 260px;min-width:0"><a href="/ar.html" aria-label="الصفحة الرئيسية لـ BidBud" dir="ltr" style="font-size:30px;font-weight:800;letter-spacing:-1px;color:#FFFFFF">bid<span style="color:#8FB3FF">b</span>ud<span style="color:#8FB3FF">.</span></a><p style="margin-top:12px;font-size:15px;color:#C9D3E6;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3.5l7.5 7.5"></path><path d="M10 6.5l7.5 7.5"></path><path d="M11.5 5l7.5 7.5"></path><path d="M12 11l-8 8"></path><path d="M12 21h9"></path></svg><span>تفضّل بالجلوس.</span></p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><p style="font-size:13px;font-weight:700;color:#FFFFFF">BidBud</p><a href="/ar-how-it-works.html">كيف يعمل</a><a href="/ar-faq.html">الأسئلة الشائعة</a><a href="#download">حمّل التطبيق</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><p style="font-size:13px;font-weight:700;color:#FFFFFF">قانوني</p><a href="/ar-legal.html#terms">الشروط</a><a href="/ar-legal.html#privacy">الخصوصية</a><a href="/ar-legal.html#delete">حذف حسابي</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><p style="font-size:13px;font-weight:700;color:#FFFFFF">الدعم</p><a href="#">الدعم عبر واتساب</a><a href="mailto:support@bidbud.co">support@bidbud.co</a><a href="/" lang="en">English</a></div>
+</div>
+<div class="wrap" style="padding-bottom:32px"><p style="font-size:13px;color:#9AA3B2;border-top:1px solid #2E3430;padding-top:20px">© 2026 BidBud. تشتري BidBud كل منتج من بائعين معتمدين. Apple وGoogle ليستا راعيتين لـ BidBud.</p></div>
+</footer>
+
+</div>
+</template>
+<script src="/assets/dc.js"></script>
+<script>
+const LANG = 'ar';
+const T = {
+  en: { aria: 'A demo room: seats fill, live bidding runs, and the PlayStation 5 is sold to the top bidder.', shop: 'Shop price $499',
+    seatsTaken: 'Seats taken', fill: 'When the last seat is taken, bidding opens.', opens: 'Room full. Bidding opens in {n}…',
+    opensAt: 'Bidding opens at', current: 'Current bid', first: 'First bid within', within: 'Next bid within', once: 'Going once…', twice: 'Going twice…',
+    filling: 'FILLING', full: 'FULL', live: 'LIVE', soldChip: 'SOLD', haveSeat: 'Have a seat · $5', locked: 'Room full · seats charged', bid: 'Bid +$5 · ', closed: 'Auction closed',
+    sold: 'SOLD', soldTo: 'Sold to', others: 'Everyone else only paid for their $5 seat.', demo: 'A demo room. It replays on a loop.' },
+  ar: { aria: 'غرفة تجريبية: تمتلئ المقاعد، وتجري المزايدة المباشرة، ويُباع جهاز PlayStation 5 لصاحب أعلى مزايدة.', shop: 'سعر المتجر $499',
+    seatsTaken: 'المقاعد المحجوزة', fill: 'عند حجز آخر مقعد، تُفتح المزايدة.', opens: 'اكتملت الغرفة. تبدأ المزايدة خلال {n}…',
+    opensAt: 'تبدأ المزايدة من', current: 'المزايدة الحالية', first: 'أول مزايدة خلال', within: 'المزايدة التالية خلال', once: 'مرّة…', twice: 'مرّتين…',
+    filling: 'تمتلئ', full: 'اكتملت', live: 'مباشر', soldChip: 'بيعت', haveSeat: 'احجز مقعدك · $5', locked: 'اكتملت الغرفة · خُصمت المقاعد', bid: 'زايد +$5 · ', closed: 'انتهى المزاد',
+    sold: 'بيعت!', soldTo: 'فاز بها', others: 'الباقون دفعوا ثمن مقعدهم فقط، $5.', demo: 'غرفة تجريبية تُعاد تلقائياً.' },
+};
+const BIDS = [
+  { who: 'maya.h', ini: 'M', bg: '#B9A3FF' }, { who: 'karim.s', ini: 'K', bg: '#F5B83D' }, { who: 'rami_k', ini: 'R', bg: '#4FD1A5' },
+  { who: 'nour.a', ini: 'N', bg: '#FFC9A8' }, { who: 'karim.s', ini: 'K', bg: '#F5B83D' }, { who: 'lea.b', ini: 'L', bg: '#8FB3FF' },
+];
+const WIN = [20, 20, 15, 15, 10, 5];
+const TOTAL = 107, FROM = 94, OPEN = 149.7, STEP = 5, TICK = 170;
+const money = (n) => '$' + n.toFixed(2);
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { phase: 'fill', seats: FROM, open: 0, bids: 0, timer: 60, win: 60 }; }
+  componentDidMount(){ this.restart(); }
+  componentWillUnmount(){ clearTimeout(this.t); }
+  later(fn, ms){ clearTimeout(this.t); this.t = setTimeout(fn, ms); }
+  restart(){ this.setState({ phase: 'fill', seats: FROM, open: 0, bids: 0, timer: 60, win: 60 }); this.later(() => this.fill(), 900); }
+  fill(){ const n = this.state.seats + 1;
+    if (n < TOTAL) { this.setState({ seats: n }); this.later(() => this.fill(), 240); }
+    else { this.setState({ seats: TOTAL, phase: 'full', open: 3 }); this.later(() => this.count(), 850); } }
+  count(){ const o = this.state.open - 1;
+    if (o > 0) { this.setState({ open: o }); this.later(() => this.count(), 850); }
+    else { this.setState({ phase: 'live', bids: 0, timer: 60, win: 60 }); this.later(() => this.tick(), TICK); } }
+  tick(){ const s = this.state, left = s.timer - 1;
+    const bidAt = s.bids === 0 ? 56 : s.win - 3;
+    if (s.bids < BIDS.length && left <= bidAt) { const w = WIN[s.bids]; this.setState({ bids: s.bids + 1, timer: w, win: w }); return this.later(() => this.tick(), 480); }
+    if (left <= 0) { this.setState({ timer: 0, phase: 'sold' }); return this.later(() => this.restart(), 4600); }
+    this.setState({ timer: left });
+    this.later(() => this.tick(), s.bids === BIDS.length ? 650 : TICK); }
+  renderVals() {
+    const s = this.state, t = T[LANG], live = s.phase === 'live' || s.phase === 'sold', last = s.bids === BIDS.length;
+    const cur = OPEN + STEP * Math.max(0, s.bids - 1);
+    const feed = BIDS.slice(0, s.bids).map((b, i) => ({ ...b, amt: money(OPEN + STEP * i) })).reverse().slice(0, 3);
+    const chip = { fill: [t.filling, '#F5B83D'], full: [t.full, '#F5B83D'], live: [t.live, '#FF6B57'], sold: [t.soldChip, '#4FD1A5'] }[s.phase];
+    const btn = { fill: [t.haveSeat, '#3457F1', '#FFFFFF'], full: [t.locked, '#E6E8E3', '#2E3430'],
+      live: [t.bid + money(s.bids ? cur + STEP : OPEN), '#3457F1', '#FFFFFF'], sold: [t.closed, '#E6E8E3', '#2E3430'] }[s.phase];
+    const going = last && s.timer <= 3 && s.phase === 'live';
+    return { t, chip: chip[0], chipBg: chip[1], btn: btn[0], btnBg: btn[1], btnFg: btn[2],
+      showSeats: !live, showLive: live, showSold: s.phase === 'sold',
+      seatsLine: s.seats + ' / ' + TOTAL, seatPct: Math.round(s.seats / TOTAL * 100) + '%',
+      fillNote: s.phase === 'full' ? t.opens.replace('{n}', s.open) : t.fill,
+      bidLabel: s.bids ? t.current : t.opensAt, bid: money(cur),
+      timer: s.timer >= 60 ? '1:00' : '0:' + String(s.timer).padStart(2, '0'),
+      timerLabel: going ? (s.timer <= 1 ? t.twice : t.once) : (s.bids ? t.within : t.first),
+      callColor: going ? '#E0442F' : '#5E6660',
+      timerColor: s.timer <= 5 ? '#E0442F' : '#3457F1', timerPct: Math.round(s.timer / s.win * 100) + '%', feed };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>

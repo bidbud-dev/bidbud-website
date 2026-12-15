@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How BidBud works</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,'IBM Plex Sans Arabic',system-ui,sans-serif;color:#2E3430;background:#FFFFFF}
+a{color:#3457F1}a:hover{color:#13294B}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;box-sizing:border-box}
+.pri{background:#3457F1;color:#FFFFFF}.pri:hover{background:#13294B;color:#FFFFFF}
+.nav a{color:#070B0A;text-decoration:none;font-weight:600;font-size:15px}.nav a:hover{color:#3457F1}
+.card{background:#FFFFFF;border:1px solid #E6E8E3;border-radius:20px;box-sizing:border-box}
+@keyframes stamp{0%{transform:rotate(-8deg) scale(1.9);opacity:0}60%{transform:rotate(-8deg) scale(.92);opacity:1}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+.stamp{transform:rotate(-8deg);animation:stamp .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fadein{animation:fadein .3s both}
+@media (prefers-reduced-motion:reduce){.stamp,.fadein{animation:none}}
+.foot a{color:#C9D3E6;text-decoration:none;font-size:14px}.foot a:hover{color:#FFFFFF}
+td,th{padding:14px 16px;text-align:left;border-bottom:1px solid #E6E8E3;font-size:15px}
+</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div style="min-height:100vh">
+
+<header style="border-bottom:1px solid #E6E8E3;background:#FFFFFF">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px">
+<a href="/" aria-label="BidBud home" style="font-size:28px;font-weight:800;letter-spacing:-1px;text-decoration:none;color:#13294B">bid<span style="color:#0047BB">b</span>ud<span style="color:#0047BB">.</span></a>
+<nav class="nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px">
+<a href="/how-it-works.html" style="color:#3457F1">How it works</a>
+<a href="/faq.html">FAQ</a>
+<a href="/faq.html#support">Support</a>
+<a href="/ar-how-it-works.html" lang="ar">العربية</a>
+<a href="/#download" class="btn pri" style="color:#FFFFFF;min-height:44px">Get the app</a>
+</nav>
+</div>
+</header>
+
+<section style="background:#F4F5F2">
+<div class="wrap" style="padding-top:72px;padding-bottom:56px;display:flex;flex-direction:column;gap:16px;max-width:880px;margin:0 auto">
+<p style="font-size:14px;font-weight:700;letter-spacing:1px;color:#3457F1">HOW IT WORKS</p>
+<h1 style="font-size:52px;line-height:1.08;font-weight:800;letter-spacing:-1.5px">A seat, a live auction, and you decide what you pay.</h1>
+<p style="font-size:19px;line-height:1.6">Every room is one brand-new product with a set number of seats. Seats pay for the room; bidding is free. Here is exactly what happens, step by step.</p>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:56px;padding-bottom:56px">
+<ol style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px;max-width:880px;margin-left:auto;margin-right:auto">
+<li class="card" style="padding:28px;display:flex;gap:20px"><span style="flex:none;width:40px;height:40px;border-radius:20px;background:#3457F1;color:#FFFFFF;font-weight:800;display:flex;align-items:center;justify-content:center">1</span><div><h2 style="font-size:22px">Have a seat</h2><p style="margin-top:8px;font-size:16px;line-height:1.6">Pick a room and have a seat. The first time, you add your delivery address and a card. Your seat fee is held on your card, not charged. You can leave and release the hold any time before the room fills.</p></div></li>
+<li class="card" style="padding:28px;display:flex;gap:20px"><span style="flex:none;width:40px;height:40px;border-radius:20px;background:#3457F1;color:#FFFFFF;font-weight:800;display:flex;align-items:center;justify-content:center">2</span><div><h2 style="font-size:22px">The room fills and locks</h2><p style="margin-top:8px;font-size:16px;line-height:1.6">When the last seat is taken, every seat is charged and the room locks. If a room never fills, nothing is charged and the holds are released.</p></div></li>
+<li class="card" style="padding:28px;display:flex;gap:20px"><span style="flex:none;width:40px;height:40px;border-radius:20px;background:#3457F1;color:#FFFFFF;font-weight:800;display:flex;align-items:center;justify-content:center">3</span><div><h2 style="font-size:22px">Bidding opens by surprise</h2><p style="margin-top:8px;font-size:16px;line-height:1.6">Within 24 hours of the room filling, only between 10 AM and 10 PM Beirut time. We alert you 5 minutes before it starts.</p></div></li>
+<li class="card" style="padding:28px;display:flex;gap:20px"><span style="flex:none;width:40px;height:40px;border-radius:20px;background:#3457F1;color:#FFFFFF;font-weight:800;display:flex;align-items:center;justify-content:center">4</span><div><h2 style="font-size:22px">Bid live</h2><p style="margin-top:8px;font-size:16px;line-height:1.6">Each bid raises the price by the room's fixed step. After every bid, everyone gets a short window to answer, and the window shrinks as the round goes on. The round never runs past 3 minutes. You can't outbid yourself, and bids can go above the shop price.</p></div></li>
+<li class="card" style="padding:28px;display:flex;gap:20px"><span style="flex:none;width:40px;height:40px;border-radius:20px;background:#F5B83D;color:#070B0A;font-weight:800;display:flex;align-items:center;justify-content:center">5</span><div><h2 style="font-size:22px">It's yours: pay within 24 hours</h2><p style="margin-top:8px;font-size:16px;line-height:1.6">The top bidder pays their final bid within 24 hours, then we buy the product from an authorised seller and deliver it free. If the top bidder doesn't pay, they lose the item and their seat fee, and the runner-up is offered it at their own last bid.</p></div></li>
+<li class="card" style="padding:28px;display:flex;gap:20px"><span style="flex:none;width:40px;height:40px;border-radius:20px;background:#4FD1A5;color:#070B0A;font-weight:800;display:flex;align-items:center;justify-content:center">6</span><div><h2 style="font-size:22px">Your seat always counts</h2><p style="margin-top:8px;font-size:16px;line-height:1.6">Not the top bidder? You can still buy the item at the shop price minus the seat fee you paid. Bidding never cost you anything.</p></div></li>
+</ol>
+</section>
+
+<section style="background:#13294B">
+<div class="wrap" style="padding-top:64px;padding-bottom:64px;max-width:928px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+<p style="font-size:14px;font-weight:700;letter-spacing:1px;color:#8FB3FF">{{t.kicker}}</p>
+<h2 style="font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-1px;color:#FFFFFF">{{t.h2}}</h2>
+<p style="font-size:18px;line-height:1.6;color:#E6E8E3;max-width:680px">{{t.body}}</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+<sc-for list="{{tiles}}" as="w" hint-placeholder-count="4"><div style="border-radius:20px;padding:20px;background:{{w.bg}};display:flex;flex-direction:column;gap:10px;transition:background .3s">
+<p style="font-size:13px;font-weight:700;color:{{w.fg2}}">{{w.part}}</p>
+<p dir="ltr" style="font-size:44px;line-height:1;font-weight:800;letter-spacing:-1px;color:{{w.fg}};text-align:start">{{w.secs}}</p>
+<div style="height:6px;border-radius:3px;background:{{w.track}};overflow:hidden"><div style="height:6px;border-radius:3px;background:{{w.bar}};width:{{w.pct}}"></div></div>
+<p style="font-size:13px;color:{{w.fg2}}">{{t.toAnswer}}</p>
+</div></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;min-height:72px">
+<div style="display:flex;align-items:center;gap:16px"><sc-if value="{{gone}}" hint-placeholder-val="{{false}}"><span class="stamp" style="border:4px solid #F5B83D;color:#F5B83D;font-size:22px;font-weight:800;letter-spacing:3px;padding:4px 14px;border-radius:10px">{{t.stamp}}</span></sc-if><p aria-live="polite" style="font-size:28px;font-weight:800;color:{{callColor}}">{{call}}</p></div>
+<button onClick="{{replay}}" style="min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #8FB3FF;background:transparent;color:#FFFFFF;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer">{{t.replay}}</button>
+</div>
+</div>
+</section>
+
+<section style="background:#F4F5F2">
+<div class="wrap" style="padding-top:56px;padding-bottom:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px">
+<div class="card" style="padding:32px">
+<h2 style="font-size:26px;font-weight:800">The bidding clock</h2>
+<p style="margin-top:8px;font-size:16px;line-height:1.6">If nobody bids before the window runs out, the room closes. The highest bid at that moment is the final bid.</p>
+<div style="overflow-x:auto;margin-top:16px">
+<table style="border-collapse:collapse;width:100%">
+<thead><tr><th style="color:#070B0A">Part of the round</th><th style="color:#070B0A">Time to answer each bid</th></tr></thead>
+<tbody>
+<tr><td>Before the first bid</td><td>60 seconds</td></tr>
+<tr><td>First 45 seconds</td><td>20 seconds</td></tr>
+<tr><td>Next 45 seconds</td><td>15 seconds</td></tr>
+<tr><td>Next 45 seconds</td><td>10 seconds</td></tr>
+<tr><td>Last 45 seconds</td><td>5 seconds</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="background:#070B0A;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<p style="font-size:14px;font-weight:700;color:#8FB3FF">BID FOR ME</p>
+<h2 style="font-size:26px;font-weight:800;color:#FFFFFF">Set a limit, we bid for you</h2>
+<ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#E6E8E3;font-size:16px;line-height:1.55">
+<li>Available once your room is full and seats are charged.</li>
+<li>We hold your limit on your card. It's a hold, not a charge.</li>
+<li>Whenever someone passes you, we bid the next step, never above your limit.</li>
+<li>If the item becomes yours, only your final bid is taken and the rest is released. Otherwise the whole hold is released.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:56px;padding-bottom:72px">
+<div style="max-width:880px;margin:0 auto">
+<h2 style="font-size:32px;font-weight:800;letter-spacing:-0.5px">An example: PlayStation 5</h2>
+<p style="margin-top:8px;font-size:17px;line-height:1.6">107 seats at $5 each. Bidding opens at $149.70 and rises $5 a bid.</p>
+<div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<div class="card" style="padding:24px"><p style="font-size:14px;color:#5E6660">The top bidder</p><p style="margin-top:6px;font-size:28px;font-weight:800;color:#070B0A">$174.70</p><p style="margin-top:6px;font-size:15px;line-height:1.5">Their final bid, $324.30 below the shop price, plus their $5 seat.</p></div>
+<div class="card" style="padding:24px"><p style="font-size:14px;color:#5E6660">Everyone else</p><p style="margin-top:6px;font-size:28px;font-weight:800;color:#070B0A">$5</p><p style="margin-top:6px;font-size:15px;line-height:1.5">Only their seat. Bidding cost nothing.</p></div>
+<div class="card" style="padding:24px"><p style="font-size:14px;color:#5E6660">Still want one?</p><p style="margin-top:6px;font-size:28px;font-weight:800;color:#070B0A">$494</p><p style="margin-top:6px;font-size:15px;line-height:1.5">The $499 shop price minus the $5 seat.</p></div>
+</div>
+<a href="/#download" class="btn pri" style="margin-top:32px">Get the app and have a seat</a>
+</div>
+</section>
+
+<footer style="background:#070B0A">
+<div class="wrap foot" style="padding-top:56px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
+<div style="flex:1 1 260px;min-width:0"><a href="/" aria-label="BidBud home" style="font-size:30px;font-weight:800;letter-spacing:-1px;color:#FFFFFF">bid<span style="color:#8FB3FF">b</span>ud<span style="color:#8FB3FF">.</span></a><p style="margin-top:12px;font-size:15px;color:#C9D3E6;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3.5l7.5 7.5"></path><path d="M10 6.5l7.5 7.5"></path><path d="M11.5 5l7.5 7.5"></path><path d="M12 11l-8 8"></path><path d="M12 21h9"></path></svg><span>Have a seat.</span></p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><p style="font-size:13px;font-weight:700;color:#FFFFFF">BidBud</p><a href="/how-it-works.html">How it works</a><a href="/faq.html">FAQ</a><a href="/#download">Get the app</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><p style="font-size:13px;font-weight:700;color:#FFFFFF">Legal</p><a href="/legal.html#terms">Terms</a><a href="/legal.html#privacy">Privacy</a><a href="/legal.html#delete">Delete my account</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><p style="font-size:13px;font-weight:700;color:#FFFFFF">Support</p><a href="#">WhatsApp support</a><a href="mailto:support@bidbud.co">support@bidbud.co</a><a href="/ar-how-it-works.html" lang="ar">العربية</a></div>
+</div>
+<div class="wrap" style="padding-bottom:32px"><p style="font-size:13px;color:#9AA3B2;border-top:1px solid #2E3430;padding-top:20px">© 2026 BidBud. BidBud buys every product from authorised sellers. Apple and Google are not sponsors of BidBud.</p></div>
+</footer>
+
+</div>
+</template>
+<script src="/assets/dc.js"></script>
+<script>
+const LANG = 'en';
+const T = {
+  en: { kicker: 'THE CLOCK', h2: 'Going, going, gone.', body: 'Every bid resets the clock. As the round goes on, the time to answer each bid gets shorter, so the room speeds up toward the end. When nobody answers in time, the highest bid wins.',
+    parts: ['First 45 seconds', 'Next 45 seconds', 'Next 45 seconds', 'Last 45 seconds'], toAnswer: 'to answer each bid', s: 's',
+    going: 'The clock is running…', once: 'Going once…', twice: 'Going twice…', gone: 'Gone. To the top bidder.', stamp: 'SOLD', replay: 'Replay' },
+  ar: { kicker: 'الساعة', h2: 'مرّة… مرّتين… بيعت!', body: 'كل مزايدة تعيد ضبط الساعة. ومع تقدّم الجولة يقصر وقت الرد على كل مزايدة، فتتسارع الغرفة نحو النهاية. وإن لم يردّ أحد في الوقت، تفوز أعلى مزايدة.',
+    parts: ['أول 45 ثانية', 'الـ45 ثانية التالية', 'الـ45 ثانية التالية', 'آخر 45 ثانية'], toAnswer: 'للرد على كل مزايدة', s: ' ث',
+    going: 'الساعة تدور…', once: 'مرّة…', twice: 'مرّتين…', gone: 'بيعت لصاحب أعلى مزايدة.', stamp: 'بيعت', replay: 'أعد التشغيل' },
+};
+const WINS = [20, 15, 10, 5];
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { k: 0, left: WINS[0], call: 'going' }; }
+  componentDidMount(){ this.go(); }
+  componentWillUnmount(){ clearTimeout(this.t); }
+  later(fn, ms){ clearTimeout(this.t); this.t = setTimeout(fn, ms); }
+  go(){ this.setState({ k: 0, left: WINS[0], call: 'going' }); this.later(() => this.tick(), 700); }
+  tick(){ const s = this.state, left = s.left - 1;
+    if (left > 0) { this.setState({ left }); return this.later(() => this.tick(), s.k === 3 ? 420 : 110); }
+    if (s.k < 3) { this.setState({ k: s.k + 1, left: WINS[s.k + 1] }); return this.later(() => this.tick(), 500); }
+    this.setState({ left: 0, k: 4, call: 'gone' }); this.later(() => this.go(), 5200); }
+  renderVals() {
+    const s = this.state, t = T[LANG];
+    const tiles = WINS.map((w, i) => { const on = i === s.k, done = i < s.k;
+      return { part: t.parts[i], secs: (on ? s.left : w) + t.s, pct: (on ? Math.round(s.left / w * 100) : done ? 0 : 100) + '%',
+        bg: on ? '#3457F1' : done ? '#0C1B33' : '#1D3A66', fg: done ? '#8FB3FF' : '#FFFFFF', fg2: on ? '#FFFFFF' : '#C9D3E6',
+        track: on ? '#2440B8' : '#2E4A78', bar: on ? (w === 5 || s.left <= 3 ? '#F5B83D' : '#FFFFFF') : '#8FB3FF' }; });
+    const call = s.call === 'gone' ? 'gone' : s.k === 3 && s.left <= 2 ? 'twice' : s.k === 3 && s.left <= 4 ? 'once' : 'going';
+    return { t, tiles, call: t[call], gone: call === 'gone', callColor: call === 'going' ? '#C9D3E6' : '#F5B83D', replay: () => this.go() };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>
