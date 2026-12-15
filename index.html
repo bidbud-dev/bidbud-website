@@ -1,243 +1,432 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="round" data-buttons="tonal" data-ground="sky" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BidBud · Have a seat</title>
-<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BidBud: live auctions for brand-new products</title>
+<meta name="description" content="Have a seat for $5 to $20, bid for free, and the top bidder pays only their last bid. Out soon on iPhone and Android.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BidBud: live auctions for brand-new products">
+<meta property="og:description" content="Have a seat, bid for free, and the top bidder pays only their last bid.">
+<meta property="og:image" content="https://bidbud.co/share.jpg">
+<meta property="og:url" content="https://bidbud.co/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://bidbud.co/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preload" href="assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
 <style>
-body{margin:0;font-family:Inter,'IBM Plex Sans Arabic',system-ui,sans-serif;color:#2E3430;background:#FFFFFF}
-a{color:#3457F1}a:hover{color:#13294B}
-h1,h2,h3,p{margin:0}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;box-sizing:border-box}
-.pri{background:#3457F1;color:#FFFFFF}.pri:hover{background:#13294B;color:#FFFFFF}
-.blk{background:#070B0A;color:#FFFFFF}.blk:hover{background:#13294B;color:#FFFFFF}
-.nav a{color:#070B0A;text-decoration:none;font-weight:600;font-size:15px}.nav a:hover{color:#3457F1}
-.card{background:#FFFFFF;border:1px solid #E6E8E3;border-radius:20px;box-sizing:border-box}
-@keyframes stamp{0%{transform:rotate(-8deg) scale(1.9);opacity:0}60%{transform:rotate(-8deg) scale(.92);opacity:1}100%{transform:rotate(-8deg) scale(1);opacity:1}}
-.stamp{transform:rotate(-8deg);animation:stamp .45s cubic-bezier(.2,.8,.2,1) both}
-@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.fadein{animation:fadein .3s both}
-@media (prefers-reduced-motion:reduce){.stamp,.fadein{animation:none}}
-.foot a{color:#C9D3E6;text-decoration:none;font-size:14px}.foot a:hover{color:#FFFFFF}
+:root {
+  --p-bg: #ffffff; --p-surface: #f1f4fa; --p-ink: #13294b; --p-muted: #5d6e88;
+  --p-accent: #0047bb; --p-accent-ink: #ffffff; --p-action: #0047bb; --p-action-ink: #ffffff;
+  --p-inv-bg: #13294b; --p-inv-surface: #213657; --p-inv-ink: #ffffff; --p-inv-muted: #9da8b8;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #13294b; --p-inv-action: #ffffff; --p-inv-action-ink: #13294b;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
 </style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
 </head>
 <body>
-<template id="dc-tpl">
-<div style="min-height:100vh">
+<!-- type: software (a consumer auction app)
+     deal: hero triptych (re-dealt to a two-column hero: the two store buttons cannot sit as one large button on the right line, so they moved under the lead and the collage moved to the page split, columns 7 to 12), nav nav-mega (its panel dropped: a one-page site has no sub-pages for it, and four links to #rooms broke "one label per target"), close close-type (store buttons as the big action), footer footer-dark,
+     rhythm dark-band, buttons tonal, mark: the client's own wordmark. Palette: the client's Two Blues
+     (Midnight Blue 2767 C ink, 2728 C accent) through start.mjs brand; type funnel.
+     moments: line-carries-colour on #clock (the dark band), to bring the clock's ground in as the reader arrives. -->
 
-<header style="border-bottom:1px solid #E6E8E3;background:#FFFFFF">
-<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px">
-<a href="/" aria-label="BidBud home" style="font-size:28px;font-weight:800;letter-spacing:-1px;text-decoration:none;color:#13294B">bid<span style="color:#0047BB">b</span>ud<span style="color:#0047BB">.</span></a>
-<nav class="nav" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px">
-<a href="/how-it-works.html">How it works</a>
-<a href="/faq.html">FAQ</a>
-<a href="/faq.html#support">Support</a>
-<a href="/ar.html" lang="ar">العربية</a>
-<a href="#download" class="btn pri" style="color:#FFFFFF;min-height:44px">Get the app</a>
-</nav>
-</div>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo bb-logo" href="#top" aria-label="BidBud home">bid<span>b</span>ud<span>.</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#how">How it works</a></div>
+      <div class="nav__item"><a class="nav__link" href="#rooms">Rooms</a></div>
+      <div class="nav__item"><a class="nav__link" href="#clock">Clock</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#download">Get the app</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 </header>
 
-<section style="background:#3457F1;overflow:hidden">
-<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding-top:80px;padding-bottom:80px">
-<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px">
-<p style="font-size:14px;font-weight:700;letter-spacing:1px;color:#FFFFFF"><span style="background:#F5B83D;color:#070B0A;border-radius:999px;padding:6px 12px">LIVE AUCTIONS · ONE SEAT IS ALL IT TAKES</span></p>
-<h1 style="font-size:64px;line-height:1.05;font-weight:800;letter-spacing:-2px;color:#FFFFFF">Have a seat.</h1>
-<p style="font-size:20px;line-height:1.55;max-width:540px;color:#FFFFFF">Brand-new products through live auctions. Have a seat for a small fee, bid for free, and decide how much you pay. Only the top bidder pays their bid.</p>
-<div id="download" style="display:flex;flex-wrap:wrap;gap:12px">
-<a href="#" class="btn blk" style="padding:10px 20px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M11 18h2"></path></svg><span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:11px;font-weight:500">Download on the</span><span style="font-size:17px">App Store</span></span></a>
-<a href="#" class="btn blk" style="padding:10px 20px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3l13 9-13 9z"></path></svg><span style="display:flex;flex-direction:column;line-height:1.15"><span style="font-size:11px;font-weight:500">Get it on</span><span style="font-size:17px">Google Play</span></span></a>
-</div>
-<p style="font-size:14px;color:#FFFFFF">English and Arabic · 18+ · Free delivery across Lebanon</p>
-</div>
-<div style="flex:0 1 340px;min-width:280px;display:flex;justify-content:center;position:relative">
-<span aria-hidden="true" style="position:absolute;width:220px;height:220px;border-radius:50%;background:#F5B83D;top:-30px;left:-40px"></span>
-<span aria-hidden="true" style="position:absolute;width:180px;height:180px;border-radius:50%;background:#4FD1A5;bottom:-20px;right:-30px"></span>
-<span aria-hidden="true" style="position:absolute;width:70px;height:70px;border-radius:50%;background:#FF6B57;top:46%;right:-46px"></span>
-<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:14px">
-<div role="img" aria-label="{{t.aria}}" style="position:relative;width:320px;border-radius:44px;background:#070B0A;padding:12px;box-sizing:border-box">
-<div aria-hidden="true" style="position:relative;height:540px;border-radius:34px;background:#FFFFFF;overflow:hidden;padding:20px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;justify-content:space-between;align-items:center"><span dir="ltr" style="font-size:20px;font-weight:800;color:#13294B;letter-spacing:-0.5px">bid<span style="color:#0047BB">b</span>ud<span style="color:#0047BB">.</span></span><span style="font-size:12px;font-weight:700;background:{{chipBg}};color:#070B0A;padding:4px 10px;border-radius:999px">{{chip}}</span></div>
-<div style="background:#F4F5F2;border-radius:18px;height:150px;flex:none;display:flex;align-items:center;justify-content:center"><img src="/images/ps5.png" alt="" style="height:130px;width:auto"></div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><p style="font-size:17px;font-weight:700;color:#070B0A">PlayStation 5</p><p style="font-size:13px;color:#5E6660">{{t.shop}}</p></div>
-<sc-if value="{{showSeats}}" hint-placeholder-val="{{true}}"><div style="display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;justify-content:space-between;font-size:13px;color:#5E6660"><span>{{t.seatsTaken}}</span><span dir="ltr" style="font-weight:700;color:#070B0A">{{seatsLine}}</span></div>
-<div style="height:10px;border-radius:5px;background:#E6E8E3;overflow:hidden"><div style="height:10px;border-radius:5px;background:#3457F1;width:{{seatPct}};transition:width .25s"></div></div>
-<p style="font-size:14px;line-height:1.45;color:#2E3430;font-weight:600">{{fillNote}}</p>
-</div></sc-if>
-<sc-if value="{{showLive}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><p style="font-size:12px;color:#5E6660">{{bidLabel}}</p><p dir="ltr" style="font-size:30px;font-weight:800;color:#070B0A;letter-spacing:-1px">{{bid}}</p></div><div style="text-align:end"><p style="font-size:12px;font-weight:700;color:{{callColor}}">{{timerLabel}}</p><p dir="ltr" style="font-size:22px;font-weight:800;color:{{timerColor}}">{{timer}}</p></div></div>
-<div style="height:6px;border-radius:3px;background:#E6E8E3;overflow:hidden"><div style="height:6px;border-radius:3px;background:{{timerColor}};width:{{timerPct}}"></div></div>
-<div style="display:flex;flex-direction:column;gap:6px">
-<sc-for list="{{feed}}" as="f" hint-placeholder-count="3"><div class="fadein" style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="flex:none;width:24px;height:24px;border-radius:12px;background:{{f.bg}};color:#070B0A;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{f.ini}}</span><span dir="ltr" style="flex:1;color:#2E3430">{{f.who}}</span><span dir="ltr" style="font-weight:700;color:#070B0A">{{f.amt}}</span></div></sc-for>
-</div>
-</div></sc-if>
-<div style="margin-top:auto;background:{{btnBg}};color:{{btnFg}};border-radius:14px;text-align:center;font-weight:700;padding:14px">{{btn}}</div>
-<sc-if value="{{showSold}}" hint-placeholder-val="{{false}}"><div class="fadein" style="position:absolute;inset:0;background:rgba(255,255,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center">
-<div class="stamp" style="border:5px solid #FF6B57;color:#E0442F;font-size:48px;font-weight:800;letter-spacing:4px;padding:4px 20px;border-radius:14px">{{t.sold}}</div>
-<p style="font-size:17px;font-weight:700;color:#070B0A">{{t.soldTo}} <span dir="ltr">lea.b · $174.70</span></p>
-<p style="font-size:14px;line-height:1.45;color:#2E3430">{{t.others}}</p>
-</div></sc-if>
-</div>
-</div>
-<p style="font-size:13px;color:#FFFFFF;position:relative">{{t.demo}}</p>
-</div>
-</div>
-</div>
-</section>
+<main id="top">
+  <!-- HERO: triptych. Headline left, a collage of live rooms in the middle (three sets), the store buttons right. -->
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-5 hero__copy">
+        <h1 id="hero-h">Live auction app for new products</h1>
+        <p class="hero__lead">Have a seat, bid for free, and the top bidder pays only their last bid. A PlayStation 5 room has 107 seats at $5, and bidding opens at $149.70.</p>
+        <div class="stores hero__stores">
+          <a class="store" href="#download" data-store="ios"><img src="assets/icons/apple.svg" alt="" width="22" height="22"><span><small>Download on the</small>App Store</span></a>
+          <a class="store" href="#download" data-store="android"><img src="assets/icons/google-play-icon.svg" alt="" width="20" height="22"><span><small>Get it on</small>Google Play</span></a>
+        </div>
+      </div>
+      <div class="ly-collage span-6 start-7" role="img" aria-label="Three BidBud rooms: a PlayStation 5 room filling its seats, an iPhone Duo room with live bidding, and a gold coin room just sold">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece pc-shot" style="left: 4%; top: 4%; width: 56%; height: 62%"><img width="416" height="503" src="assets/img/ps5.webp" alt=""></div>
+          <div class="ly-piece pc-room" style="left: 50%; top: 30%; width: 46%">
+            <div class="pc-row"><b>PlayStation 5</b><span class="pc-chip pc-chip--fill">Filling</span></div>
+            <p class="pc-meta">Shop price $499</p>
+            <div class="pc-row pc-small"><span>Seats taken</span><b>94 / 107</b></div>
+            <div class="pc-bar"><i style="width: 88%"></i></div>
+            <span class="pc-btn">Have a seat · $5</span>
+          </div>
+          <div class="ly-piece pc-note" style="left: 40%; top: 80%; width: 56%">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+            <span><b>$5 held on your card</b>Charged only when the room fills</span>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc-shot" style="left: 44%; top: 4%; width: 52%; height: 44%"><img width="401" height="260" src="assets/img/iphone-duo.webp" alt=""></div>
+          <div class="ly-piece pc-room" style="left: 4%; top: 24%; width: 48%">
+            <div class="pc-row"><b>iPhone Duo</b><span class="pc-chip pc-chip--live">Live</span></div>
+            <div class="pc-row pc-bid"><span><small>Current bid</small><b>$703.70</b></span><span class="pc-timer"><small>Next bid within</small><b>0:12</b></span></div>
+            <div class="pc-bar pc-bar--thin"><i style="width: 60%"></i></div>
+            <ul class="pc-feed">
+              <li><span class="pc-av" style="--av:#8fb3ff">L</span>lea.b<b>$703.70</b></li>
+              <li><span class="pc-av" style="--av:#f5b83d">K</span>karim.s<b>$681.70</b></li>
+              <li><span class="pc-av" style="--av:#4fd1a5">R</span>rami_k<b>$659.70</b></li>
+            </ul>
+          </div>
+          <div class="ly-piece pc-room pc-room--btn" style="left: 56%; top: 76%; width: 40%">
+            <p class="pc-meta">116 seats · $20 a seat</p>
+            <span class="pc-btn">Bid +$22 · $725.70</span>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc-shot" style="left: 46%; top: 4%; width: 50%; height: 56%"><img width="480" height="480" src="assets/img/gold-coin-21k.webp" alt=""></div>
+          <div class="ly-piece pc-room pc-sold" style="left: 4%; top: 20%; width: 46%">
+            <span class="pc-stamp">Sold</span>
+            <b>Gold coin 21K, 8 g</b>
+            <p class="pc-meta">To nour.a, with 75 seats in the room</p>
+          </div>
+          <div class="ly-piece pc-note" style="left: 36%; top: 80%; width: 60%">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 6 12l7.5-8"/></svg>
+            <span><b>Not the top bidder?</b>Buy it for $1,035 within 24 hours: the shop price minus your seat.</span>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
 
-<section class="wrap" style="padding-top:48px;padding-bottom:48px">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-<div style="padding:24px;border-radius:20px;background:#F5B83D"><h3 style="font-size:17px">Brand new and sealed</h3><p style="margin-top:6px;font-size:15px;line-height:1.5;color:#070B0A">Bought from authorised sellers, with the official receipt and serial number.</p></div>
-<div style="padding:24px;border-radius:20px;background:#4FD1A5"><h3 style="font-size:17px">Bidding is free</h3><p style="margin-top:6px;font-size:15px;line-height:1.5;color:#070B0A">Your seat fee is all you pay unless the item becomes yours.</p></div>
-<div style="padding:24px;border-radius:20px;background:#B9A3FF"><h3 style="font-size:17px">Your seat always counts</h3><p style="margin-top:6px;font-size:15px;line-height:1.5;color:#070B0A">Not the top bidder? Buy the item at the shop price minus your seat fee.</p></div>
-<div style="padding:24px;border-radius:20px;background:#FFC9A8"><h3 style="font-size:17px">Free delivery</h3><p style="margin-top:6px;font-size:15px;line-height:1.5;color:#070B0A">Usually 1 to 3 working days after you pay, anywhere in Lebanon.</p></div>
-</div>
-</section>
+  <!-- APP-FRAME: the rooms list beside the open live room, in one app window -->
+  <section class="section" id="rooms" aria-labelledby="rooms-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="rooms-h" class="span-5">Four rooms open at launch</h2>
+        <p class="span-6 start-7 rooms__lede">Each room sells one brand-new product. The seat price follows the shop price, from $5 to $20, and bidding opens at 30% of it. <a class="link" href="#how">See how a room works</a></p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="The BidBud app: a list of rooms with their seats and status, beside the open PlayStation 5 room with live bids" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb"><span class="bb-mini">b</span>Rooms <i>/</i> <b>Open</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on">Open<em>9</em></span>
+                <span class="ui-win__nav">My seats<em>2</em></span>
+                <span class="ui-win__nav">Live<em>1</em></span>
+                <span class="ui-win__nav">Won</span>
+                <span class="ui-win__label">Products</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Phones</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Gold</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Consoles</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Product</span><span>Room</span><span>Status</span><span>Seats</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">P5</span><span class="ui-win__who">PlayStation 5</span><span class="ui-win__sub">Room 12 · $5 a seat</span><span class="ui-win__st is-you" data-st>Live</span><span class="ui-win__age">107</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">iD</span><span class="ui-win__who">iPhone Duo</span><span class="ui-win__sub">Room 4 · $20 a seat</span><span class="ui-win__st" data-st>Filling</span><span class="ui-win__age">88</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">Au</span><span class="ui-win__who">Gold coin 21K</span><span class="ui-win__sub">Room 6 · $15 a seat</span><span class="ui-win__st" data-st>Filling</span><span class="ui-win__age">61</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">GC</span><span class="ui-win__who">ABC gift card</span><span class="ui-win__sub">Room 8 · $10 a seat</span><span class="ui-win__st" data-st>Filling</span><span class="ui-win__age">40</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">P5</span><span class="ui-win__who">PlayStation 5</span><span class="ui-win__sub">Room 13 · $5 a seat</span><span class="ui-win__st" data-st>Filling</span><span class="ui-win__age">23</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">iD</span><span class="ui-win__who">iPhone Duo</span><span class="ui-win__sub">Room 5 · $20 a seat</span><span class="ui-win__st" data-st>Filling</span><span class="ui-win__age">9</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">Au</span><span class="ui-win__who">Gold coin 21K</span><span class="ui-win__sub">Room 5 · $15 a seat</span><span class="ui-win__st is-done" data-st>Sold</span><span class="ui-win__age">75</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">GC</span><span class="ui-win__who">ABC gift card</span><span class="ui-win__sub">Room 7 · $10 a seat</span><span class="ui-win__st is-done" data-st>Sold</span><span class="ui-win__age">53</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">P5</span><span class="ui-win__who">PlayStation 5</span><span class="ui-win__sub">Room 11 · $5 a seat</span><span class="ui-win__st is-done" data-st>Sold</span><span class="ui-win__age">107</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="room" data-room aria-hidden="true">
+            <div class="room__head">
+              <span class="room__title"><b>PlayStation 5</b> Room 12</span>
+              <span class="pc-chip pc-chip--live" data-room-chip>Live</span>
+            </div>
+            <div class="room__body">
+              <div class="room__shot"><img width="416" height="503" src="assets/img/ps5.webp" alt=""></div>
+              <div class="room__play">
+                <div class="room__figures">
+                  <div><small data-room-label>Current bid</small><b data-room-bid>$164.70</b></div>
+                  <div class="room__timer"><small data-room-call>Next bid within</small><b data-room-time>0:15</b></div>
+                </div>
+                <div class="pc-bar pc-bar--thin"><i data-room-bar style="transform: scaleX(.75)"></i></div>
+                <ul class="room__feed" data-room-feed>
+                  <li><span class="pc-av" style="--av:#f5b83d">K</span>karim.s<b>$164.70</b></li>
+                  <li><span class="pc-av" style="--av:#ffc9a8">N</span>nour.a<b>$159.70</b></li>
+                  <li><span class="pc-av" style="--av:#4fd1a5">R</span>rami_k<b>$154.70</b></li>
+                  <li><span class="pc-av" style="--av:#8fb3ff">M</span>maya.h<b>$149.70</b></li>
+                </ul>
+                <span class="pc-btn room__btn" data-room-btn>Bid +$5 · $169.70</span>
+              </div>
+            </div>
+            <div class="room__sold" data-room-sold hidden>
+              <span class="pc-stamp">Sold</span>
+              <p><b>To lea.b for <span data-room-final>$174.70</span></b>Everyone else paid only their $5 seat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="wrap" style="padding-top:48px;padding-bottom:64px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
-<div><h2 style="font-size:40px;font-weight:800;letter-spacing:-1px">How BidBud works</h2><p style="margin-top:10px;font-size:18px">Four steps from a seat to your door.</p></div>
-<a href="/how-it-works.html" style="font-weight:700;font-size:16px">See the full rules</a>
-</div>
-<ol style="list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
-<li class="card" style="padding:24px"><span style="width:36px;height:36px;border-radius:18px;background:#3457F1;color:#FFFFFF;font-weight:800;display:flex;align-items:center;justify-content:center">1</span><h3 style="font-size:19px;margin-top:8px">Have a seat</h3><p style="margin-top:8px;font-size:15px;line-height:1.55">Pick a room. Your seat fee is held on your card, not charged, until the room fills.</p></li>
-<li class="card" style="padding:24px"><span style="width:36px;height:36px;border-radius:18px;background:#F5B83D;color:#070B0A;font-weight:800;display:flex;align-items:center;justify-content:center">2</span><h3 style="font-size:19px;margin-top:8px">The room fills</h3><p style="margin-top:8px;font-size:15px;line-height:1.55">When the last seat is taken, seats are charged and bidding opens within 24 hours, between 10 AM and 10 PM.</p></li>
-<li class="card" style="padding:24px"><span style="width:36px;height:36px;border-radius:18px;background:#FF6B57;color:#070B0A;font-weight:800;display:flex;align-items:center;justify-content:center">3</span><h3 style="font-size:19px;margin-top:8px">Bid live</h3><p style="margin-top:8px;font-size:15px;line-height:1.55">We alert you 5 minutes before. Each bid raises the price by a small fixed step. Away? Set Bid for me.</p></li>
-<li class="card" style="padding:24px"><span style="width:36px;height:36px;border-radius:18px;background:#4FD1A5;color:#070B0A;font-weight:800;display:flex;align-items:center;justify-content:center">4</span><h3 style="font-size:19px;margin-top:8px">It's yours</h3><p style="margin-top:8px;font-size:15px;line-height:1.55">The top bidder pays within 24 hours and we deliver it free. Everyone else only paid their seat.</p></li>
-</ol>
-</section>
+  <!-- STEPS: three real steps, each with its own small screen -->
+  <section class="section" id="how" style="--hm: 2" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h">A room in 3 steps. <span class="muted">Seats pay for the room; bidding is free.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">1</span>
+          <h3>A seat held on your card</h3>
+          <p>Your seat fee is held on your card, not charged. Leave before the room fills and the hold is released.</p>
+          <div class="panel bb-panel">
+            <div class="mini">
+              <div class="pc-row"><b>Your seat</b><span class="pc-chip pc-chip--fill">Held</span></div>
+              <div class="mini__line"><span>PlayStation 5 · Room 13</span><b>$5.00</b></div>
+              <div class="mini__line"><span>Seats taken</span><b>24 / 107</b></div>
+              <div class="pc-bar"><i style="width: 22%"></i></div>
+              <span class="mini__foot">Charged when seat 107 is taken</span>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">2</span>
+          <h3>Bidding opens within 24 hours</h3>
+          <p>Bidding starts by surprise within 24 hours of the room filling, between 10 AM and 10 PM Beirut time.</p>
+          <div class="panel bb-panel">
+            <div class="mini mini--notify">
+              <span class="bb-mini bb-mini--lg">b</span>
+              <span><b>PlayStation 5 opens in 5 minutes</b>Room 12 is full. Get ready to bid.</span>
+            </div>
+            <div class="mini mini--under">
+              <div class="mini__line"><span>Opening bid</span><b>$149.70</b></div>
+              <div class="mini__line"><span>Each bid adds</span><b>$5</b></div>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">3</span>
+          <h3>The top bid paid within 24 hours</h3>
+          <p>The top bidder pays their last bid and sets a delivery address. We deliver within Lebanon.</p>
+          <div class="panel bb-panel">
+            <div class="mini">
+              <div class="pc-row"><b>You won</b><span class="pc-chip pc-chip--done">Sold</span></div>
+              <div class="mini__line"><span>PlayStation 5 · Room 11</span><b>$174.70</b></div>
+              <div class="mini__line"><span>Pay within</span><b>23:58:10</b></div>
+              <span class="pc-btn">Pay $174.70</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<section style="background:#070B0A">
-<div class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;flex-direction:column;gap:32px">
-<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
-<div style="flex:2 1 440px;min-width:0;display:flex;flex-direction:column;gap:14px;justify-content:center">
-<p style="font-size:14px;font-weight:700;letter-spacing:1px;color:#8FB3FF">THE REAL THING</p>
-<h2 style="font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-1px;color:#FFFFFF">Brand new. Sealed. Yours for a seat.</h2>
-<p style="font-size:18px;line-height:1.6;color:#E6E8E3;max-width:560px">Phones, consoles, gold and gift cards, bought from authorised sellers with the official receipt and serial number.</p>
-</div>
-<div style="flex:1 1 280px;min-width:0;background:#F5B83D;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:6px">
-<p style="font-size:15px;font-weight:700;color:#070B0A">Seats from</p>
-<p style="font-size:88px;line-height:1;font-weight:800;letter-spacing:-3px;color:#070B0A">$5</p>
-<p style="font-size:22px;font-weight:800;color:#070B0A">That's peanuts.</p>
-<p style="font-size:15px;line-height:1.5;color:#070B0A">Have a seat for a small fee, then bid for free.</p>
-</div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
-<div style="background:#8FB3FF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:220px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#070B0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path></svg><h3 style="font-size:20px;margin-top:auto">Phones</h3><p style="font-size:15px;line-height:1.5;color:#070B0A">The latest models, factory sealed, with the manufacturer warranty.</p></div>
-<div style="background:#B9A3FF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:220px;position:relative;overflow:hidden"><img src="/images/ps5.png" alt="A brand-new games console" style="position:absolute;right:8px;top:8px;height:120px;width:auto"><span style="position:relative"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#070B0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"></rect><path d="M7 10v4M5 12h4M15 11h.01M18 13h.01"></path></svg></span><h3 style="font-size:20px;margin-top:auto;position:relative">Consoles</h3><p style="font-size:15px;line-height:1.5;color:#070B0A;position:relative">Brand new in the box, never opened.</p></div>
-<div style="background:#F5B83D;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:220px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#070B0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle></svg><h3 style="font-size:20px;margin-top:auto">Gold</h3><p style="font-size:15px;line-height:1.5;color:#070B0A">Genuine 21 karat from licensed jewellers, with a purity certificate.</p></div>
-<div style="background:#FFC9A8;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:220px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#070B0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M3 11h18M12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"></path></svg><h3 style="font-size:20px;margin-top:auto">Gift cards</h3><p style="font-size:15px;line-height:1.5;color:#070B0A">Issued directly by the brand, at full value.</p></div>
-</div>
-</div>
-</section>
+  <!-- DARK BAND with the dealt moment: the shrinking clock, set large -->
+  <section class="section ground-inverse" id="clock" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="clock-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="clock-h">The bidding clock gets shorter. <span class="muted">A round never runs past 3 minutes.</span></h2>
+        <p>Every bid resets the clock. When nobody answers in time, the highest bid wins.</p>
+      </div>
+      <ol class="clock" aria-label="Time to answer each bid">
+        <li><b>60 s</b><span>Before the first bid</span></li>
+        <li><b>20 s</b><span>First 45 seconds</span></li>
+        <li><b>15 s</b><span>Next 45 seconds</span></li>
+        <li><b>10 s</b><span>Next 45 seconds</span></li>
+        <li><b>5 s</b><span>Last 45 seconds</span></li>
+      </ol>
+      <div class="clock__track" aria-hidden="true">
+        <span style="--w: 1; --ticks: 3"></span><span style="--w: 1; --ticks: 4"></span><span style="--w: 1; --ticks: 5"></span><span style="--w: 1; --ticks: 9"></span>
+        <em>0:00</em><em>3:00</em>
+      </div>
+      <ul class="clock__rules">
+        <li>Each bid adds the room's fixed step, about 1% of the shop price.</li>
+        <li>You can't outbid yourself.</li>
+        <li>Bids can go above the shop price.</li>
+      </ul>
+    </div>
+  </section>
 
-<section class="wrap" style="padding-top:64px;padding-bottom:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px">
-<div style="background:#070B0A;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:14px">
-<p style="font-size:14px;font-weight:700;color:#8FB3FF">NOT LUCK. YOUR PRICE.</p>
-<h2 style="font-size:32px;font-weight:800;color:#FFFFFF;letter-spacing:-0.5px">BidBud isn't a lottery.</h2>
-<p style="font-size:17px;line-height:1.6;color:#E6E8E3">The item goes to whoever is willing to pay the most, and you decide how far you go. Bid again whenever someone passes you, or stop when the price is no longer worth it to you.</p>
-</div>
-<div style="background:#4FD1A5;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:14px">
-<p style="font-size:14px;font-weight:700;color:#070B0A">BID FOR ME</p>
-<h2 style="font-size:32px;font-weight:800;letter-spacing:-0.5px">Away when bidding opens?</h2>
-<p style="font-size:17px;line-height:1.6;color:#070B0A">Set your limit once the room is full. We bid for you, one step at a time, never above your limit. It's a hold on your card, not a charge, and it's released if the item goes to someone else.</p>
-</div>
-</section>
+  <!-- FEATURES 2x2: what a seat gets you besides winning -->
+  <section class="section g2" id="seat" aria-labelledby="seat-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="seat-h">Seat rules when someone else wins</h2>
+          <p>Only one person wins each room. Every other seat still counts.</p>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>Shop price minus your seat, for 24 hours</h3>
+            <p>Buy the item after the auction while stock lasts, with your seat taken off the price.</p>
+            <div class="panel bb-panel bb-panel--split">
+              <div class="bb-panel__shot"><img width="416" height="503" src="assets/img/ps5.webp" alt="" loading="lazy"></div>
+              <div class="mini">
+                <div class="mini__line"><span>Shop price</span><b>$499</b></div>
+                <div class="mini__line"><span>Your seat</span><b>−$5</b></div>
+                <div class="mini__line mini__line--total"><span>You pay</span><b>$494</b></div>
+                <span class="mini__foot">Offer ends in 23:41:06</span>
+              </div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>Seat refunds to your wallet</h3>
+            <p>A room with no bids reopens. No bids again, and your seat goes to your wallet.</p>
+            <div class="panel bb-panel bb-panel--split">
+              <div class="bb-panel__shot"><img width="480" height="480" src="assets/img/gold-coin-21k.webp" alt="" loading="lazy"></div>
+              <div class="mini">
+                <div class="pc-row"><b>Wallet</b><b class="mini__big">$15.00</b></div>
+                <div class="mini__line"><span>Gold coin 21K · Room 3</span><b>+$15.00</b></div>
+                <div class="mini__line"><span>Use it for any seat, or send it back to your card</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>Bid for me, up to your limit</h3>
+          <p>Set a limit once the room is full. We bid the next step for you and never pass it.</p>
+          <div class="panel bb-panel bb-panel--split">
+            <div class="bb-panel__shot"><img width="401" height="260" src="assets/img/iphone-duo.webp" alt="" loading="lazy"></div>
+            <div class="mini">
+              <div class="pc-row"><b>Bid for me</b><span class="pc-chip pc-chip--live">On</span></div>
+              <div class="mini__line"><span>Your limit</span><b>$790.00</b></div>
+              <div class="mini__line"><span>Held on your card until the round ends</span></div>
+              <div class="pc-bar"><i style="width: 61%"></i></div>
+              <span class="mini__foot">Only your final bid is taken</span>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>The runner-up offer</h3>
+          <p>If the top bidder doesn't pay within 24 hours, the runner-up is offered the item at their own last bid.</p>
+          <div class="panel bb-panel bb-panel--split">
+            <div class="bb-panel__shot"><img width="640" height="467" src="assets/img/abc-gift-card.webp" alt="" loading="lazy"></div>
+            <div class="mini mini--notify">
+              <span class="bb-mini bb-mini--lg">b</span>
+              <span><b>ABC gift card is yours at $165</b>The top bidder didn't pay. Pay within 24 hours.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<section class="wrap" style="padding-bottom:64px">
-<div style="background:#B9A3FF;border-radius:24px;padding:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
-<div style="flex:1 1 360px;min-width:0"><p style="font-size:14px;font-weight:700;color:#070B0A">BRING A BUDDY</p><h2 style="margin-top:8px;font-size:32px;font-weight:800;letter-spacing:-0.5px">$5 off for every friend you bring</h2><p style="margin-top:8px;font-size:16px;color:#070B0A">Counts once they pay for their first seat. Up to 5 friends a month.</p></div>
-<a href="#download" class="btn blk">Get the app</a>
-</div>
-</section>
+  <!-- FAQ: the calm section, answers open -->
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Questions</h2>
+          <p class="faq__lede">Something else on your mind? Our support team answers by email.</p>
+          <p><a class="link" href="mailto:support@bidbud.co">Email support</a></p>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>What does a seat cost?</h3><p>$5 for products under $500, $10 up to $999, $15 up to $1,999 and $20 above that.</p></div>
+          <div class="faq__item"><h3>When is my seat charged?</h3><p>When the last seat is taken. Until then it's a hold on your card, and leaving the room releases it.</p></div>
+          <div class="faq__item"><h3>What if nobody bids?</h3><p>The room reopens for a second round. If nobody bids then either, your seat fee goes to your BidBud wallet.</p></div>
+          <div class="faq__item"><h3>Can I move wallet money back to my card?</h3><p>Yes. Ask in the app and we send it back to the card you paid with.</p></div>
+          <div class="faq__item"><h3>Where do you deliver?</h3><p>Within Lebanon for now. The winner sets a delivery address after the auction.</p></div>
+          <div class="faq__item"><h3>Who can use BidBud?</h3><p>Anyone 18 or older, in English or Arabic. Sign in with your phone number, email, Apple or Google.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-<section style="background:#E3ECFF">
-<div class="wrap" style="padding-top:64px;padding-bottom:64px;display:flex;flex-wrap:wrap;gap:40px">
-<div style="flex:1 1 300px;min-width:0"><h2 style="font-size:40px;font-weight:800;letter-spacing:-1px">Questions?</h2><p style="margin-top:10px;font-size:18px;line-height:1.5">Short answers to what people ask most.</p><a href="/faq.html" class="btn pri" style="margin-top:24px">Read the FAQ</a></div>
-<div style="flex:2 1 480px;min-width:0;display:flex;flex-direction:column;gap:12px">
-<details class="card" style="padding:20px"><summary style="font-weight:700;font-size:17px;color:#070B0A;cursor:pointer">Do I pay to bid?</summary><p style="margin-top:10px;font-size:15px;line-height:1.6">No. You pay a seat fee to join a room. Bidding is free, and only the top bidder pays their final bid.</p></details>
-<details class="card" style="padding:20px"><summary style="font-weight:700;font-size:17px;color:#070B0A;cursor:pointer">What if the room doesn't fill?</summary><p style="margin-top:10px;font-size:15px;line-height:1.6">Your seat fee is only held on your card, so nothing is charged. You can also leave a room any time before it fills.</p></details>
-<details class="card" style="padding:20px"><summary style="font-weight:700;font-size:17px;color:#070B0A;cursor:pointer">When does bidding start?</summary><p style="margin-top:10px;font-size:15px;line-height:1.6">At a surprise time within 24 hours of the room filling, only between 10 AM and 10 PM Beirut time. We alert you 5 minutes before.</p></details>
-</div>
-</div>
-</section>
-
-<footer style="background:#070B0A">
-<div class="wrap foot" style="padding-top:56px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
-<div style="flex:1 1 260px;min-width:0"><a href="/" aria-label="BidBud home" style="font-size:30px;font-weight:800;letter-spacing:-1px;color:#FFFFFF">bid<span style="color:#8FB3FF">b</span>ud<span style="color:#8FB3FF">.</span></a><p style="margin-top:12px;font-size:15px;color:#C9D3E6;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3.5l7.5 7.5"></path><path d="M10 6.5l7.5 7.5"></path><path d="M11.5 5l7.5 7.5"></path><path d="M12 11l-8 8"></path><path d="M12 21h9"></path></svg><span>Have a seat.</span></p></div>
-<div style="display:flex;flex-direction:column;gap:10px"><p style="font-size:13px;font-weight:700;color:#FFFFFF">BidBud</p><a href="/how-it-works.html">How it works</a><a href="/faq.html">FAQ</a><a href="#download">Get the app</a></div>
-<div style="display:flex;flex-direction:column;gap:10px"><p style="font-size:13px;font-weight:700;color:#FFFFFF">Legal</p><a href="/legal.html#terms">Terms</a><a href="/legal.html#privacy">Privacy</a><a href="/legal.html#delete">Delete my account</a></div>
-<div style="display:flex;flex-direction:column;gap:10px"><p style="font-size:13px;font-weight:700;color:#FFFFFF">Support</p><a href="#">WhatsApp support</a><a href="mailto:support@bidbud.co">support@bidbud.co</a><a href="/ar.html" lang="ar">العربية</a></div>
-</div>
-<div class="wrap" style="padding-bottom:32px"><p style="font-size:13px;color:#9AA3B2;border-top:1px solid #2E3430;padding-top:20px">© 2026 BidBud. BidBud buys every product from authorised sellers. Apple and Google are not sponsors of BidBud.</p></div>
+<footer class="footer closing footer--dark ground-inverse" id="download" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type grid">
+      <div class="span-5">
+      <div class="section-head">
+        <h2 id="close-h">Get BidBud on your phone</h2>
+        <p data-store-soon>Out soon on iPhone and Android, in English and Arabic.</p>
+      </div>
+      <div class="stores stores--close">
+        <a class="store" href="#download" data-store="ios"><img src="assets/icons/apple.svg" alt="" width="22" height="22"><span><small>Download on the</small>App Store</span></a>
+        <a class="store" href="#download" data-store="android"><img src="assets/icons/google-play-icon.svg" alt="" width="20" height="22"><span><small>Get it on</small>Google Play</span></a>
+      </div>
+      </div>
+      <ul class="close__products span-6 start-7" aria-label="The four launch products">
+        <li><img width="401" height="260" src="assets/img/iphone-duo.webp" alt="iPhone Duo" loading="lazy"><span>iPhone Duo</span></li>
+        <li><img width="480" height="480" src="assets/img/gold-coin-21k.webp" alt="21K gold coin" loading="lazy"><span>Gold coin 21K</span></li>
+        <li><img width="640" height="467" src="assets/img/abc-gift-card.webp" alt="ABC gift card" loading="lazy"><span>ABC gift card</span></li>
+        <li><img width="416" height="503" src="assets/img/ps5.webp" alt="PlayStation 5" loading="lazy"><span>PlayStation 5</span></li>
+      </ul>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo bb-logo bb-logo--xl" href="#top" aria-label="BidBud home">bid<span>b</span>ud<span>.</span></a>
+          <p class="footer__lede">Have a seat.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>App</h3><ul><li><a href="#how">How it works</a></li><li><a href="#rooms">Rooms</a></li><li><a href="#clock">Clock</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li><li><a href="mailto:support@bidbud.co">Email support</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="legal.html#terms">Terms</a></li><li><a href="legal.html#privacy">Privacy</a></li><li><a href="legal.html#delete">Delete account</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:hello@bidbud.co">Email the team</a></li><li><a href="mailto:billing@bidbud.co">Billing</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 BidBud &nbsp; <a href="legal.html#privacy">Privacy</a> &nbsp; <a href="legal.html#terms">Terms</a></span>
+        <div class="socials"></div>
+        <span>Apple and Google Play are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
 </footer>
 
-</div>
-</template>
-<script src="/assets/dc.js"></script>
-<script>
-const LANG = 'en';
-const T = {
-  en: { aria: 'A demo room: seats fill, live bidding runs, and the PlayStation 5 is sold to the top bidder.', shop: 'Shop price $499',
-    seatsTaken: 'Seats taken', fill: 'When the last seat is taken, bidding opens.', opens: 'Room full. Bidding opens in {n}…',
-    opensAt: 'Bidding opens at', current: 'Current bid', first: 'First bid within', within: 'Next bid within', once: 'Going once…', twice: 'Going twice…',
-    filling: 'FILLING', full: 'FULL', live: 'LIVE', soldChip: 'SOLD', haveSeat: 'Have a seat · $5', locked: 'Room full · seats charged', bid: 'Bid +$5 · ', closed: 'Auction closed',
-    sold: 'SOLD', soldTo: 'Sold to', others: 'Everyone else only paid for their $5 seat.', demo: 'A demo room. It replays on a loop.' },
-  ar: { aria: 'غرفة تجريبية: تمتلئ المقاعد، وتجري المزايدة المباشرة، ويُباع جهاز PlayStation 5 لصاحب أعلى مزايدة.', shop: 'سعر المتجر $499',
-    seatsTaken: 'المقاعد المحجوزة', fill: 'عند حجز آخر مقعد، تُفتح المزايدة.', opens: 'اكتملت الغرفة. تبدأ المزايدة خلال {n}…',
-    opensAt: 'تبدأ المزايدة من', current: 'المزايدة الحالية', first: 'أول مزايدة خلال', within: 'المزايدة التالية خلال', once: 'مرّة…', twice: 'مرّتين…',
-    filling: 'تمتلئ', full: 'اكتملت', live: 'مباشر', soldChip: 'بيعت', haveSeat: 'احجز مقعدك · $5', locked: 'اكتملت الغرفة · خُصمت المقاعد', bid: 'زايد +$5 · ', closed: 'انتهى المزاد',
-    sold: 'بيعت!', soldTo: 'فاز بها', others: 'الباقون دفعوا ثمن مقعدهم فقط، $5.', demo: 'غرفة تجريبية تُعاد تلقائياً.' },
-};
-const BIDS = [
-  { who: 'maya.h', ini: 'M', bg: '#B9A3FF' }, { who: 'karim.s', ini: 'K', bg: '#F5B83D' }, { who: 'rami_k', ini: 'R', bg: '#4FD1A5' },
-  { who: 'nour.a', ini: 'N', bg: '#FFC9A8' }, { who: 'karim.s', ini: 'K', bg: '#F5B83D' }, { who: 'lea.b', ini: 'L', bg: '#8FB3FF' },
-];
-const WIN = [20, 20, 15, 15, 10, 5];
-const TOTAL = 107, FROM = 94, OPEN = 149.7, STEP = 5, TICK = 170;
-const money = (n) => '$' + n.toFixed(2);
-class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { phase: 'fill', seats: FROM, open: 0, bids: 0, timer: 60, win: 60 }; }
-  componentDidMount(){ this.restart(); }
-  componentWillUnmount(){ clearTimeout(this.t); }
-  later(fn, ms){ clearTimeout(this.t); this.t = setTimeout(fn, ms); }
-  restart(){ this.setState({ phase: 'fill', seats: FROM, open: 0, bids: 0, timer: 60, win: 60 }); this.later(() => this.fill(), 900); }
-  fill(){ const n = this.state.seats + 1;
-    if (n < TOTAL) { this.setState({ seats: n }); this.later(() => this.fill(), 240); }
-    else { this.setState({ seats: TOTAL, phase: 'full', open: 3 }); this.later(() => this.count(), 850); } }
-  count(){ const o = this.state.open - 1;
-    if (o > 0) { this.setState({ open: o }); this.later(() => this.count(), 850); }
-    else { this.setState({ phase: 'live', bids: 0, timer: 60, win: 60 }); this.later(() => this.tick(), TICK); } }
-  tick(){ const s = this.state, left = s.timer - 1;
-    const bidAt = s.bids === 0 ? 56 : s.win - 3;
-    if (s.bids < BIDS.length && left <= bidAt) { const w = WIN[s.bids]; this.setState({ bids: s.bids + 1, timer: w, win: w }); return this.later(() => this.tick(), 480); }
-    if (left <= 0) { this.setState({ timer: 0, phase: 'sold' }); return this.later(() => this.restart(), 4600); }
-    this.setState({ timer: left });
-    this.later(() => this.tick(), s.bids === BIDS.length ? 650 : TICK); }
-  renderVals() {
-    const s = this.state, t = T[LANG], live = s.phase === 'live' || s.phase === 'sold', last = s.bids === BIDS.length;
-    const cur = OPEN + STEP * Math.max(0, s.bids - 1);
-    const feed = BIDS.slice(0, s.bids).map((b, i) => ({ ...b, amt: money(OPEN + STEP * i) })).reverse().slice(0, 3);
-    const chip = { fill: [t.filling, '#F5B83D'], full: [t.full, '#F5B83D'], live: [t.live, '#FF6B57'], sold: [t.soldChip, '#4FD1A5'] }[s.phase];
-    const btn = { fill: [t.haveSeat, '#3457F1', '#FFFFFF'], full: [t.locked, '#E6E8E3', '#2E3430'],
-      live: [t.bid + money(s.bids ? cur + STEP : OPEN), '#3457F1', '#FFFFFF'], sold: [t.closed, '#E6E8E3', '#2E3430'] }[s.phase];
-    const going = last && s.timer <= 3 && s.phase === 'live';
-    return { t, chip: chip[0], chipBg: chip[1], btn: btn[0], btnBg: btn[1], btnFg: btn[2],
-      showSeats: !live, showLive: live, showSold: s.phase === 'sold',
-      seatsLine: s.seats + ' / ' + TOTAL, seatPct: Math.round(s.seats / TOTAL * 100) + '%',
-      fillNote: s.phase === 'full' ? t.opens.replace('{n}', s.open) : t.fill,
-      bidLabel: s.bids ? t.current : t.opensAt, bid: money(cur),
-      timer: s.timer >= 60 ? '1:00' : '0:' + String(s.timer).padStart(2, '0'),
-      timerLabel: going ? (s.timer <= 1 ? t.twice : t.once) : (s.bids ? t.within : t.first),
-      callColor: going ? '#E0442F' : '#5E6660',
-      timerColor: s.timer <= 5 ? '#E0442F' : '#3457F1', timerPct: Math.round(s.timer / s.win * 100) + '%', feed };
-  }
-}
-dcMount(Component);
-</script>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#download">Get the app</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="script.js" defer></script>
 </body>
 </html>

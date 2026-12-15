@@ -1,5 +1,18 @@
 # BidBud website
 
-The public website for bidbud.co, in English and Arabic.
+The landing page for bidbud.co: `index.html`, `styles.css`, `script.js` and the `assets` folder.
+Plain web pages, no build step. Terms, privacy and account deletion are in `legal.html` (Arabic: `ar-legal.html`).
 
-Plain web pages: no build step. Hosted on Cloudflare Pages from this repository.
+## When the apps are live
+
+Open `script.js` and paste the two store links at the top:
+
+```js
+const STORE_LINKS = {
+  ios: 'https://apps.apple.com/app/...',
+  android: 'https://play.google.com/store/apps/details?id=...',
+};
+```
+
+Every App Store and Google Play button on the page then opens the store, and the
+"Out soon" line changes to "Free on iPhone and Android".
