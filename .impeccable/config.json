@@ -65,6 +65,12 @@
         ],
         "createdAt": "2026-12-18T19:46:12.815Z",
         "reason": "Founder asked for a dynamic page; the product strip pauses on hover and stops under reduced motion"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-18T19:50:28.049Z",
+        "reason": "Brand font: the BidBud app uses Inter throughout and the founder asked the website to match it"
       }
     ]
   }
