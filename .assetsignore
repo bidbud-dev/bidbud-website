@@ -1,0 +1,8 @@
+.git
+.gitignore
+.assetsignore
+.impeccable
+.taste-skill
+node_modules
+README.md
+wrangler.jsonc

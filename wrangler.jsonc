@@ -1,0 +1,12 @@
+// Hosting for the bidbud.co landing page on Cloudflare.
+// No build step: Cloudflare runs "npx wrangler deploy" and serves the files
+// in this folder (except those listed in .assetsignore).
+{
+  "name": "bidbud-website",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." },
+  "routes": [
+    { "pattern": "bidbud.co", "custom_domain": true },
+    { "pattern": "www.bidbud.co", "custom_domain": true }
+  ]
+}
