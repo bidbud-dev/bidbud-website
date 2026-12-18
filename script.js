@@ -1,138 +1,212 @@
 /* BidBud landing page script.
-   1. Store links: paste the real App Store and Google Play links here once the apps are live.
-   2. The demo room in the "Four rooms open at launch" window: bids arrive, the clock shrinks, the room sells, then it starts over. */
+
+   SETTINGS — the only lines you may ever need to change:
+   1. WEB_APP_URL: where every "Get started" button goes (the browser version of the app).
+   2. STORE_LINKS: paste the App Store and Google Play links once the apps are live.
+      The store buttons then open the stores, and "Coming soon" disappears. */
+
+const WEB_APP_URL = 'https://app-staging.bidbud.co/';
 
 const STORE_LINKS = {
   ios: '',      // e.g. https://apps.apple.com/app/idXXXXXXXXX
   android: '',  // e.g. https://play.google.com/store/apps/details?id=co.bidbud.app
 };
 
-(function storeLinks() {
-  const ready = STORE_LINKS.ios || STORE_LINKS.android;
-  document.querySelectorAll('[data-store]').forEach((a) => {
-    const url = STORE_LINKS[a.dataset.store];
-    if (url) { a.href = url; a.rel = 'noopener'; }
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- links ---- */
+document.querySelectorAll('[data-webapp]').forEach((a) => { a.href = WEB_APP_URL; a.rel = 'noopener'; });
+document.querySelectorAll('[data-store]').forEach((a) => {
+  const url = STORE_LINKS[a.dataset.store];
+  if (!url) return;
+  a.href = url; a.rel = 'noopener';
+  const label = a.querySelector('[data-store-label]');
+  if (label) label.textContent = a.dataset.store === 'ios' ? 'Download on the' : 'Get it on';
+});
+if (STORE_LINKS.ios && STORE_LINKS.android) {
+  const soon = document.querySelector('[data-store-soon]');
+  if (soon) soon.textContent = 'Free on iPhone, Android and in your browser, in English and Arabic.';
+}
+
+/* ---- header: turns white once you scroll past the hero; mobile menu ---- */
+(function header() {
+  const top = document.querySelector('[data-top]');
+  const menu = top.querySelector('.top__menu');
+  const drawer = document.getElementById('drawer');
+  const hero = document.querySelector('.hero');
+  const onScroll = () => {
+    const solid = window.scrollY > hero.offsetHeight - 80 || !drawer.hidden;
+    top.classList.toggle('is-solid', solid);
+    top.classList.toggle('is-glass', !solid && window.scrollY > 20);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  menu.addEventListener('click', () => {
+    const open = drawer.hidden;
+    drawer.hidden = !open; menu.setAttribute('aria-expanded', String(open)); onScroll();
   });
-  if (STORE_LINKS.ios && STORE_LINKS.android) {
-    const soon = document.querySelector('[data-store-soon]');
-    if (soon) soon.textContent = 'Free on iPhone and Android, in English and Arabic.';
-  }
-  return ready;
+  drawer.addEventListener('click', (e) => { if (e.target.closest('a')) { drawer.hidden = true; menu.setAttribute('aria-expanded', 'false'); onScroll(); } });
 })();
 
-(function demoRoom() {
-  const room = document.querySelector('[data-room]');
+/* ---- headline: split into words that blur in one by one ---- */
+document.querySelectorAll('[data-words]').forEach((el) => {
+  const words = el.textContent.trim().split(/\s+/);
+  el.setAttribute('aria-label', el.textContent.trim());
+  el.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}${i < words.length - 1 ? ' ' : ''}</span>`).join('');
+});
+
+/* ---- reveal on scroll ---- */
+(function reveal() {
+  const els = document.querySelectorAll('.reveal, [data-clock]');
+  if (reduced || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+  }), { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+  els.forEach((e) => io.observe(e));
+})();
+
+/* ---- hero phone rises as you scroll ---- */
+(function rise() {
+  const stage = document.querySelector('[data-rise]');
+  if (!stage || reduced) return;
+  let ticking = false;
+  const update = () => {
+    const y = Math.min(window.scrollY, 600);
+    stage.style.setProperty('--rise', (y * 0.22).toFixed(1));
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+})();
+
+/* ---- numbers count up ---- */
+(function countUp() {
+  const els = document.querySelectorAll('[data-count]');
+  if (reduced || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    io.unobserve(en.target);
+    const el = en.target, end = +el.dataset.count, pre = el.dataset.prefix || '';
+    if (end === 0) return;
+    const t0 = performance.now(), dur = 1200;
+    const step = (t) => {
+      const k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + Math.round(end * e);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    el.textContent = pre + '0';
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  els.forEach((e) => io.observe(e));
+})();
+
+/* ---- how it works: the sticky phone changes screen with each step ---- */
+(function story() {
+  const steps = [...document.querySelectorAll('[data-step]')];
+  const screens = [...document.querySelectorAll('[data-screen]')];
+  const dots = [...document.querySelectorAll('.story__dots i')];
+  if (!steps.length) return;
+  const show = (n) => {
+    steps.forEach((s, i) => s.classList.toggle('is-on', i === n));
+    screens.forEach((s, i) => s.classList.toggle('is-on', i === n));
+    dots.forEach((d, i) => d.classList.toggle('is-on', i === n));
+  };
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) show(+en.target.dataset.step);
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach((s) => io.observe(s));
+})();
+
+/* ---- perk cards tilt slightly toward the mouse ---- */
+(function tilt() {
+  if (reduced || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('[data-tilt]').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty('--ry', (x * 5).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg');
+    });
+    card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+  });
+})();
+
+/* ---- hero phone: a live room that plays on a loop ---- */
+(function liveRoom() {
+  const room = document.querySelector('[data-live]');
   if (!room) return;
   const $ = (s) => room.querySelector(s);
-  const bidEl = $('[data-room-bid]'), timeEl = $('[data-room-time]'), callEl = $('[data-room-call]');
-  const barEl = $('[data-room-bar]'), feedEl = $('[data-room-feed]'), btnEl = $('[data-room-btn]');
-  const soldEl = $('[data-room-sold]'), finalEl = $('[data-room-final]'), chipEl = $('[data-room-chip]');
+  const bidEl = $('[data-live-bid]'), timeEl = $('[data-live-time]'), ring = $('[data-live-ring]');
+  const feed = $('[data-live-feed]'), btn = $('[data-live-btn]'), label = $('[data-live-label]');
+  const sold = $('[data-live-sold]'), finalEl = $('[data-live-final]'), winnerEl = $('[data-live-winner]'), chip = $('[data-live-chip]');
 
-  const START = 164.70, STEP = 5;
-  const BIDDERS = [
-    { who: 'lea.b', ini: 'L', bg: '#8fb3ff' },
-    { who: 'karim.s', ini: 'K', bg: '#f5b83d' },
+  const STEP = 5;
+  const BASE = [['K', '#f5b83d', 'karim.s', 164.70], ['N', '#ffc9a8', 'nour.a', 159.70], ['R', '#4fd1a5', 'rami_k', 154.70]];
+  const SCRIPT = [ // who bids, and at which second of the clock
+    { who: 'lea.b', ini: 'L', bg: '#8fb3ff', at: 9 },
+    { who: 'karim.s', ini: 'K', bg: '#f5b83d', at: 6 },
+    { who: 'lea.b', ini: 'L', bg: '#8fb3ff', at: 4 },
   ];
-  const WINDOWS = [15, 10];          // seconds to answer, shrinking as the round goes on
+  const WINDOWS = [15, 10, 10, 5];
   const money = (n) => '$' + n.toFixed(2);
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const row = (ini, bg, who, amt, isNew) => `<li${isNew ? ' class="is-new"' : ''}><span class="av" style="--av:${bg}">${ini}</span>${who}<b>${money(amt)}</b></li>`;
 
-  let bid, bids, left, win, timer = null, paused = false;
+  let bid, n, left, win, last, timer;
 
   function render() {
     bidEl.textContent = money(bid);
-    timeEl.textContent = '0:' + String(left).padStart(2, '0');
-    barEl.style.transform = 'scaleX(' + (left / win).toFixed(3) + ')';
-    btnEl.textContent = 'Bid +$' + STEP + ' · ' + money(bid + STEP);
-    const going = bids === BIDDERS.length && left <= 3 && left > 0;
-    callEl.textContent = going ? (left <= 1 ? 'Going twice…' : 'Going once…') : 'Next bid within';
-    room.toggleAttribute('data-urgent', left <= 5);
+    timeEl.textContent = left;
+    ring.style.setProperty('--p', (left / win).toFixed(3));
+    ring.classList.toggle('is-hot', left <= 3);
+    btn.textContent = 'Bid +$' + STEP + ' · ' + money(bid + STEP);
+    label.textContent = n === SCRIPT.length && left <= 3 && left > 0 ? (left <= 1 ? 'Going twice…' : 'Going once…') : 'Current bid';
   }
-
-  function addBid() {
-    const b = BIDDERS[bids];
-    bid += STEP; bids += 1;
-    win = WINDOWS[Math.min(bids - 1, WINDOWS.length - 1)]; left = win;
-    const li = document.createElement('li');
-    li.className = 'is-new';
-    li.innerHTML = `<span class="pc-av" style="--av:${b.bg}">${b.ini}</span>${b.who}<b>${money(bid)}</b>`;
-    feedEl.prepend(li);
-    while (feedEl.children.length > 4) feedEl.lastElementChild.remove();
-  }
-
   function reset() {
-    bid = START; bids = 0; win = 20; left = 15;
-    feedEl.querySelectorAll('.is-new').forEach((n) => n.remove());
-    // restore the two rows the bids pushed out
-    const base = [['K', '#f5b83d', 'karim.s', 164.70], ['N', '#ffc9a8', 'nour.a', 159.70], ['R', '#4fd1a5', 'rami_k', 154.70], ['M', '#8fb3ff', 'maya.h', 149.70]];
-    feedEl.innerHTML = base.map(([i, c, w, a]) => `<li><span class="pc-av" style="--av:${c}">${i}</span>${w}<b>${money(a)}</b></li>`).join('');
-    soldEl.hidden = true; chipEl.textContent = 'Live';
-    chipEl.className = 'pc-chip pc-chip--live';
+    bid = 164.70; n = 0; win = WINDOWS[0]; left = win; last = 'karim.s';
+    feed.innerHTML = BASE.map(([i, c, w, a]) => row(i, c, w, a)).join('');
+    sold.hidden = true; chip.textContent = 'Live'; chip.className = 'chip chip--live';
     render();
   }
-
   function tick() {
-    if (paused) return;
     left -= 1;
-    const bidAt = bids === 0 ? 11 : bids === 1 ? 7 : -1;   // two bids arrive, then nobody answers
-    if (left === bidAt) addBid();
+    const next = SCRIPT[n];
+    if (next && left === next.at) {
+      bid += STEP; n += 1; last = next.who;
+      win = WINDOWS[Math.min(n, WINDOWS.length - 1)]; left = win;
+      feed.insertAdjacentHTML('afterbegin', row(next.ini, next.bg, next.who, bid, true));
+      while (feed.children.length > 3) feed.lastElementChild.remove();
+      bidEl.classList.remove('is-bump'); void bidEl.offsetWidth; bidEl.classList.add('is-bump');
+    }
     if (left <= 0) {
       left = 0; render();
-      finalEl.textContent = money(bid);
-      soldEl.hidden = false; chipEl.textContent = 'Sold';
-      chipEl.className = 'pc-chip pc-chip--done';
-      schedule(reset, 3200, true);
+      finalEl.textContent = money(bid); winnerEl.textContent = last;
+      sold.hidden = false; chip.textContent = 'Sold'; chip.className = 'chip chip--done';
+      timer = setTimeout(() => { reset(); timer = setTimeout(tick, 900); }, 3600);
       return;
     }
     render();
-    schedule(tick, bids === BIDDERS.length ? 520 : 260);
-  }
-
-  function schedule(fn, ms, thenTick) {
-    clearTimeout(timer);
-    timer = setTimeout(() => { fn(); if (thenTick) schedule(tick, 700); }, ms);
+    timer = setTimeout(tick, n === SCRIPT.length ? 700 : 420);
   }
 
   reset();
-  // reduced motion, or a phone: the room stands on its live picture
-  if (reduced.matches || window.matchMedia('(max-width: 639px)').matches) return;
-
-  // pause button: anything moving for more than 5 seconds gets one
-  const host = room.closest('[data-ui-pause-host]') || room.parentElement;
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'loop-pause room-pause';
-  btn.setAttribute('aria-label', 'Pause the demo room');
-  btn.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  room.parentElement.appendChild(btn);
-  btn.addEventListener('click', () => {
-    paused = !paused;
-    btn.setAttribute('aria-label', paused ? 'Play the demo room' : 'Pause the demo room');
-    btn.innerHTML = paused
-      ? '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5 12 8l-7 4.5z" fill="currentColor"/></svg>'
-      : '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-    if (!paused) schedule(tick, 300);
-  });
-
-  // runs from page load (never started by scrolling); rests while the tab is hidden
-  schedule(tick, 900);
+  if (reduced) return;
+  timer = setTimeout(tick, 1400);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) clearTimeout(timer);
-    else if (!paused) schedule(tick, 600);
+    clearTimeout(timer);
+    if (!document.hidden) timer = setTimeout(tick, 600);
   });
 })();
 
-/* Smooth scrolling for the page's own section links (clicks only, so keyboard focus still lands at once). */
+/* ---- smooth scrolling for the page's own links ---- */
 (function smoothAnchors() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (reduced) return;
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const id = a.getAttribute('href').slice(1);
-    const target = id === 'top' ? document.documentElement : document.getElementById(id);
+    const target = id === 'main' ? document.documentElement : document.getElementById(id);
     if (!target) return;
     e.preventDefault();
-    const y = id === 'top' ? 0 : target.getBoundingClientRect().top + window.scrollY;
+    const y = id === 'main' ? 0 : target.getBoundingClientRect().top + window.scrollY - 72;
     window.scrollTo({ top: y, behavior: 'smooth' });
     history.pushState(null, '', '#' + id);
   });
