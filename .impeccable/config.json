@@ -47,6 +47,24 @@
         ],
         "createdAt": "2026-12-15T20:32:35.035Z",
         "reason": "The repeating ticks on the clock track mark seconds: data, not decoration"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-18T19:46:12.808Z",
+        "reason": "Remaining flags are false positives: dial and ring numbers sit on a solid inner circle, not the conic ring; the header logo is light only over the dark hero and turns navy on white; dimmed step headings are 30px+ large text at 3.5:1 (above the 3:1 large-text bar)"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-18T19:46:12.815Z",
+        "reason": "Founder asked for a dynamic page; the product strip pauses on hover and stops under reduced motion"
       }
     ]
   }
