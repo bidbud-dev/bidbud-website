@@ -369,6 +369,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 @media (max-width: 860px) { .perks__grid { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .perk__art { flex-direction: column; justify-content: center; height: 300px; padding: 20px; } .perk__art img { width: 50%; max-height: 120px; } .mini { width: 100%; flex: none; } }
 
+/* ---------- TWO KINDS OF ROOM ---------- */
+.rooms { padding: 130px 0 110px; }
+.mini .down { color: #ffc9a8; }
+
 /* ---------- FAQ ---------- */
 .faq { padding: 130px 0; }
 .faq__grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }

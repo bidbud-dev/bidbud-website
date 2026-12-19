@@ -250,6 +250,33 @@
   </section>
 
   <!-- ============ CLOCK (dark band, animated) ============ -->
+  <!-- ============ TWO KINDS OF ROOM: classic and price drop (Dutch) ============ -->
+  <section class="rooms" id="rooms" aria-labelledby="rooms-h">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">Two kinds of room</p>
+        <h2 id="rooms-h">Most rooms count up. Some count down.</h2>
+        <p>Every room tells you its type before you take a seat.</p>
+      </div>
+      <div class="perks__grid">
+        <article class="perk reveal" data-tilt>
+          <div class="perk__art"><img src="assets/img/ps5.webp" alt="" width="416" height="503" loading="lazy">
+            <div class="mini"><div class="mini__row"><span>Classic room</span><span class="chip chip--live">Live</span></div><div class="mini__row"><span>Opened at</span><b>$149.70</b></div><div class="mini__row mini__row--total"><span>Top bid now</span><b class="up">&#8599; $174.70</b></div></div>
+          </div>
+          <h3>Classic room: the price goes up</h3>
+          <p>Bidding starts low and every bid adds a small step. When the clock runs out, the top bidder pays their last bid.</p>
+        </article>
+        <article class="perk reveal" style="--d:.08s" data-tilt>
+          <div class="perk__art"><img src="assets/img/iphone-duo.webp" alt="" width="401" height="260" loading="lazy">
+            <div class="mini"><div class="mini__row"><span>Price drop room</span><span class="chip chip--fill">Coming soon</span></div><div class="mini__row"><span>Started at</span><b>$1,979</b></div><div class="mini__row mini__row--total"><span>Price now</span><b class="down">&#8600; $1,640</b></div></div>
+          </div>
+          <h3>Price drop room (Dutch auction): the price comes down</h3>
+          <p>Once the room is full, the price starts 10% below the shop price and keeps dropping until time is up. The first person to tap Take it pays the price on screen. Wait for a lower price, but someone else might take it first. If nobody takes it, the room closes and opens again another time.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="clock" id="clock" aria-labelledby="clock-h">
     <div class="clock__glow" aria-hidden="true"></div>
     <div class="wrap clock__inner">
@@ -323,6 +350,7 @@
         <details class="qa reveal" open><summary>What does a seat cost?</summary><p>$5 for products under $500, $10 up to $999, $15 up to $1,999 and $20 above that.</p></details>
         <details class="qa reveal"><summary>When is my seat charged?</summary><p>When the last seat is taken. Until then it's a hold on your card, and leaving the room releases it.</p></details>
         <details class="qa reveal"><summary>What if nobody bids?</summary><p>The room reopens for a second round. If nobody bids then either, your seat fee goes to your BidBud wallet.</p></details>
+        <details class="qa reveal"><summary>What's a price drop room?</summary><p>A room that runs as a Dutch auction: once it's full, the price starts 10% below the shop price and comes down until time is up. The first person to tap Take it pays the price shown. Price drop rooms run now and then, and each room shows its type before you take a seat.</p></details>
         <details class="qa reveal"><summary>Can I move wallet money back to my card?</summary><p>Yes. Ask in the app and we send it back to the card you paid with.</p></details>
         <details class="qa reveal"><summary>Do I need to install the app?</summary><p>No. Tap Get started to use BidBud in your browser. The iPhone and Android apps are coming soon.</p></details>
         <details class="qa reveal"><summary>Where do you deliver?</summary><p>Within Lebanon for now. The top bidder sets a delivery address after the auction.</p></details>
