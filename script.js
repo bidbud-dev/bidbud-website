@@ -49,9 +49,15 @@ if (STORE_LINKS.ios && STORE_LINKS.android) {
 
 /* ---- headline: split into words that blur in one by one ---- */
 document.querySelectorAll('[data-words]').forEach((el) => {
-  const words = el.textContent.trim().split(/\s+/);
-  el.setAttribute('aria-label', el.textContent.trim());
-  el.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}${i < words.length - 1 ? ' ' : ''}</span>`).join('');
+  // Lines marked data-line keep their own line; words still blur in one by one across them.
+  const lines = el.querySelectorAll('[data-line]');
+  const parts = lines.length ? [...lines] : [el];
+  el.setAttribute('aria-label', parts.map((p) => p.textContent.trim()).join(' '));
+  let n = 0;
+  parts.forEach((p) => {
+    const words = p.textContent.trim().split(/\s+/);
+    p.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${n++}">${w}${i < words.length - 1 ? ' ' : ''}</span>`).join('');
+  });
 });
 
 /* ---- reveal on scroll ---- */
