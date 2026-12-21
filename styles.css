@@ -348,6 +348,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 .dial b, .dial small { position: relative; }
 .dial b { font: 700 36px/1 var(--display); color: #fff; letter-spacing: -0.04em; }
 .dial small { font-size: 12px; color: #9fb0cc; }
+.dial--warm { background: conic-gradient(var(--gold) calc(var(--f) * var(--sweep, 0) * 360deg), rgba(255,255,255,.08) 0); }
+.dial--warm b { color: #ffd27a; }
 .dial--hot { background: conic-gradient(var(--live) calc(var(--f) * var(--sweep, 0) * 360deg), rgba(255,255,255,.08) 0); }
 .dial--hot b { color: #ff8a78; }
 @property --sweep { syntax: "<number>"; inherits: true; initial-value: 0; }
