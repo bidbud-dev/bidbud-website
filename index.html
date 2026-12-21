@@ -11,7 +11,8 @@
 <meta property="og:image" content="https://bidbud.co/share.jpg">
 <meta property="og:url" content="https://bidbud.co/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0a1630">
 <link rel="canonical" href="https://bidbud.co/">
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -58,10 +59,12 @@
     <div class="wrap hero__split">
     <div class="hero__inner">
       <h1 id="hero-h" class="hero__title" data-words><span data-line>Bid for free</span><span data-line>Pay your price</span></h1>
-      <p class="hero__lead reveal" style="--d: .5s">Brand-new stuff, live auctions. Grab a seat for $5 to $20, <mark class="hl">bid all you like for free</mark>, and if yours is the last bid when the clock hits zero, it's yours at that price.</p>
-      <div class="hero__cta reveal" style="--d: .65s">
-        <a class="btn btn--glass btn--lg" href="#how">See how it works</a>
-      </div>
+      <ul class="hero__facts reveal" style="--d: .5s">
+        <li><mark class="hl">Sealed, not second-hand.</mark></li>
+        <li>Comes with receipts. Literally.</li>
+        <li>Straight to your door.</li>
+        <li>Last paddle up takes it home.</li>
+      </ul>
       <div class="stores reveal" style="--d: .8s">
         <a class="store" href="#download" data-store="ios"><img src="assets/icons/apple.svg" alt="" width="20" height="20"><span><small data-store-label>Coming soon to the</small>App Store</span></a>
         <a class="store" href="#download" data-store="android"><img src="assets/icons/google-play-icon.svg" alt="" width="18" height="20"><span><small data-store-label>Coming soon to</small>Google Play</span></a>
@@ -69,6 +72,7 @@
     </div>
 
     <!-- Phone rises as you scroll (Hole.money-style) -->
+    <div class="hero__right">
     <div class="hero__stage" data-rise>
       <div class="float float--a" aria-hidden="true">
         <span class="av" style="--av:#f5b83d">K</span>
@@ -109,6 +113,8 @@
           </div>
         </div>
       </div>
+    </div>
+      <div class="seats" aria-hidden="true" data-seats></div>
     </div>
     </div>
   </section>
@@ -304,7 +310,7 @@
         </article>
         <article class="perk reveal" style="--d:.24s" data-tilt>
           <div class="perk__art"><img src="assets/img/abc-gift-card.webp" alt="" width="640" height="467" loading="lazy">
-            <div class="mini mini--note"><span class="logo-b">b</span><span><b>It's yours at $165</b>The top bidder didn't pay.</span></div>
+            <div class="mini mini--note"><img class="logo-b" src="assets/img/emblem.png" alt="" width="38" height="38"><span><b>It's yours at $165</b>The top bidder didn't pay.</span></div>
           </div>
           <h3>The runner-up offer</h3>
           <p>If the top bidder doesn't pay within 24 hours, the runner-up gets the item at their own last bid.</p>
