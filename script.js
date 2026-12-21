@@ -49,9 +49,15 @@ if (STORE_LINKS.ios && STORE_LINKS.android) {
 
 /* ---- headline: split into words that blur in one by one ---- */
 document.querySelectorAll('[data-words]').forEach((el) => {
-  const words = el.textContent.trim().split(/\s+/);
-  el.setAttribute('aria-label', el.textContent.trim());
-  el.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}${i < words.length - 1 ? ' ' : ''}</span>`).join('');
+  // Lines marked data-line keep their own line; words still blur in one by one across them.
+  const lines = el.querySelectorAll('[data-line]');
+  const parts = lines.length ? [...lines] : [el];
+  el.setAttribute('aria-label', parts.map((p) => p.textContent.trim()).join(' '));
+  let n = 0;
+  parts.forEach((p) => {
+    const words = p.textContent.trim().split(/\s+/);
+    p.innerHTML = words.map((w, i) => { const k = n++; const d = 100 + [0, 70, 120, 160, 195, 225, 252, 276][Math.min(k, 7)] + Math.max(0, k - 7) * 24; return `<span class="w" aria-hidden="true" style="--i:${k};--wd:${d}ms">${w}${i < words.length - 1 ? ' ' : ''}</span>`; }).join('');
+  });
 });
 
 /* ---- reveal on scroll ---- */
@@ -71,7 +77,7 @@ document.querySelectorAll('[data-words]').forEach((el) => {
   let ticking = false;
   const update = () => {
     const y = Math.min(window.scrollY, 600);
-    stage.style.setProperty('--rise', (y * 0.22).toFixed(1));
+    stage.style.transform = `translateY(${(-y * 0.22).toFixed(1)}px)`;
     ticking = false;
   };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
@@ -175,6 +181,7 @@ document.querySelectorAll('[data-words]').forEach((el) => {
       feed.insertAdjacentHTML('afterbegin', row(next.ini, next.bg, next.who, bid, true));
       while (feed.children.length > 3) feed.lastElementChild.remove();
       bidEl.classList.remove('is-bump'); void bidEl.offsetWidth; bidEl.classList.add('is-bump');
+      document.dispatchEvent(new CustomEvent('bb:bid', { detail: { who: next.who, ini: next.ini, bg: next.bg } }));
     }
     if (left <= 0) {
       left = 0; render();
@@ -209,5 +216,45 @@ document.querySelectorAll('[data-words]').forEach((el) => {
     const y = id === 'main' ? 0 : target.getBoundingClientRect().top + window.scrollY - 72;
     window.scrollTo({ top: y, behavior: 'smooth' });
     history.pushState(null, '', '#' + id);
+  });
+})();
+
+/* ---- the room: seats under the phone; paddles go up as bids come in; "Have a seat" seats you ---- */
+(function room() {
+  const box = document.querySelector('[data-seats]');
+  if (!box) return;
+  const rows = [6, 8, 10], seats = [];
+  rows.forEach((n) => {
+    const row = document.createElement('div');
+    row.className = 'seats__row';
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('span');
+      s.className = 'seat';
+      const p = document.createElement('span');
+      p.className = 'pad';
+      s.appendChild(p); row.appendChild(s); seats.push(s);
+    }
+    box.appendChild(row);
+  });
+  const mine = seats[6 + 4]; // middle of the middle row
+  // Each bidder in the phone's live room has a seat; their paddle goes up the moment their bid lands.
+  const seatOf = { 'lea.b': 2, 'karim.s': 17, 'nour.a': 8, 'rami_k': 21 };
+  document.addEventListener('bb:bid', (e) => {
+    const { who, ini, bg } = e.detail;
+    const s = seats[seatOf[who] ?? 1];
+    if (!s || s === mine) return;
+    const p = s.querySelector('.pad');
+    p.textContent = ini; p.style.background = bg;
+    s.classList.remove('is-up'); void s.offsetWidth; s.classList.add('is-up');
+    clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('is-up'), 1400);
+  });
+  const btn = document.querySelector('[data-take-seat]');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    mine.classList.add('is-me', 'is-up');
+    mine.querySelector('.pad').textContent = '#047';
+    btn.firstChild.textContent = 'Seat #047 is yours ';
+    const how = document.getElementById('how');
+    setTimeout(() => how && how.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }), reduced ? 0 : 700);
   });
 })();

@@ -11,7 +11,8 @@
 <meta property="og:image" content="https://bidbud.co/share.jpg">
 <meta property="og:url" content="https://bidbud.co/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0a1630">
 <link rel="canonical" href="https://bidbud.co/">
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,13 +56,15 @@
   <!-- ============ HERO (dark, glowing, Druva-style) ============ -->
   <section class="hero" aria-labelledby="hero-h">
     <div class="hero__glow" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="wrap hero__inner">
-      <h1 id="hero-h" class="hero__title" data-words>Have a seat. Bid for free. Pay your price.</h1>
-      <p class="hero__lead reveal" style="--d: .5s">Live auctions for brand-new products. Have a seat for $5 to $20, bid for free, and when the clock runs out the top bidder pays only their last bid.</p>
-      <div class="hero__cta reveal" style="--d: .65s">
-        <a class="btn btn--primary btn--lg" href="#" data-webapp>Get started in your browser <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <a class="btn btn--glass btn--lg" href="#how">See how it works</a>
-      </div>
+    <div class="wrap hero__split">
+    <div class="hero__inner">
+      <h1 id="hero-h" class="hero__title" data-words><span data-line>Bid for free</span><span data-line>Pay your price</span></h1>
+      <ul class="hero__facts reveal" style="--d: .5s">
+        <li><mark class="hl">Sealed, not second-hand.</mark></li>
+        <li>Comes with receipts. Literally.</li>
+        <li>Straight to your door.</li>
+        <li>Last paddle up takes it home.</li>
+      </ul>
       <div class="stores reveal" style="--d: .8s">
         <a class="store" href="#download" data-store="ios"><img src="assets/icons/apple.svg" alt="" width="20" height="20"><span><small data-store-label>Coming soon to the</small>App Store</span></a>
         <a class="store" href="#download" data-store="android"><img src="assets/icons/google-play-icon.svg" alt="" width="18" height="20"><span><small data-store-label>Coming soon to</small>Google Play</span></a>
@@ -69,6 +72,7 @@
     </div>
 
     <!-- Phone rises as you scroll (Hole.money-style) -->
+    <div class="hero__right">
     <div class="hero__stage" data-rise>
       <div class="float float--a" aria-hidden="true">
         <span class="av" style="--av:#f5b83d">K</span>
@@ -109,6 +113,9 @@
           </div>
         </div>
       </div>
+    </div>
+      <div class="seats" aria-hidden="true" data-seats></div>
+    </div>
     </div>
   </section>
 
@@ -303,7 +310,7 @@
         </article>
         <article class="perk reveal" style="--d:.24s" data-tilt>
           <div class="perk__art"><img src="assets/img/abc-gift-card.webp" alt="" width="640" height="467" loading="lazy">
-            <div class="mini mini--note"><span class="logo-b">b</span><span><b>It's yours at $165</b>The top bidder didn't pay.</span></div>
+            <div class="mini mini--note"><img class="logo-b" src="assets/img/emblem.png" alt="" width="38" height="38"><span><b>It's yours at $165</b>The top bidder didn't pay.</span></div>
           </div>
           <h3>The runner-up offer</h3>
           <p>If the top bidder doesn't pay within 24 hours, the runner-up gets the item at their own last bid.</p>
@@ -324,7 +331,7 @@
         <details class="qa reveal"><summary>When is my seat charged?</summary><p>When the last seat is taken. Until then it's a hold on your card, and leaving the room releases it.</p></details>
         <details class="qa reveal"><summary>What if nobody bids?</summary><p>The room reopens for a second round. If nobody bids then either, your seat fee goes to your BidBud wallet.</p></details>
         <details class="qa reveal"><summary>Can I move wallet money back to my card?</summary><p>Yes. Ask in the app and we send it back to the card you paid with.</p></details>
-        <details class="qa reveal"><summary>Do I need to install the app?</summary><p>No. Tap Get started to use BidBud in your browser. The iPhone and Android apps are coming soon.</p></details>
+        <details class="qa reveal"><summary>Do I need to install the app?</summary><p>No. Tap Get started at the top of the page to use BidBud in your browser. The iPhone and Android apps are coming soon.</p></details>
         <details class="qa reveal"><summary>Where do you deliver?</summary><p>Within Lebanon for now. The top bidder sets a delivery address after the auction.</p></details>
         <details class="qa reveal"><summary>Who can use BidBud?</summary><p>Anyone 18 or older, in English or Arabic. Sign in with your phone number, email, Apple or Google.</p></details>
       </div>
@@ -339,7 +346,6 @@
         <h2 id="final-h" class="reveal">Have a seat.</h2>
         <p class="reveal" style="--d:.1s" data-store-soon>Use BidBud in your browser today. The iPhone and Android apps are coming soon, in English and Arabic.</p>
         <div class="hero__cta reveal" style="--d:.2s">
-          <a class="btn btn--primary btn--lg" href="#" data-webapp>Get started <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         </div>
         <div class="stores reveal" style="--d:.3s">
           <a class="store" href="#download" data-store="ios"><img src="assets/icons/apple.svg" alt="" width="20" height="20"><span><small data-store-label>Coming soon to the</small>App Store</span></a>
