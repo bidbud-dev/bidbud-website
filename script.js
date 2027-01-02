@@ -1,6 +1,6 @@
 /* BidBud landing page script.
 
-   SETTINGS — the only lines you may ever need to change:
+   SETTINGS: the only lines you may ever need to change.
    1. WEB_APP_URL: where every "Get started" button goes (the browser version of the app).
    2. STORE_LINKS: paste the App Store and Google Play links once the apps are live.
       The store buttons then open the stores, and "Coming soon" disappears. */
@@ -12,249 +12,147 @@ const STORE_LINKS = {
   android: '',  // e.g. https://play.google.com/store/apps/details?id=co.bidbud.app
 };
 
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Motion: brand curve cubic-bezier(.22,1,.36,1). Visitors who ask for less motion get still pictures and short fades. */
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,EASE='cubic-bezier(.22,1,.36,1)';
+const money=n=>'$'+n.toFixed(2);
+const onceSeen=(el,fn,at=.35)=>{const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();fn(el)}},{threshold:at});io.observe(el)};
+const whileSeen=(el,fn,at=.25)=>{new IntersectionObserver(e=>fn(e.at(-1).isIntersecting),{threshold:at}).observe(el)};
 
 /* ---- links ---- */
-document.querySelectorAll('[data-webapp]').forEach((a) => { a.href = WEB_APP_URL; a.rel = 'noopener'; });
-document.querySelectorAll('[data-store]').forEach((a) => {
-  const url = STORE_LINKS[a.dataset.store];
-  if (!url) return;
-  a.href = url; a.rel = 'noopener';
-  const label = a.querySelector('[data-store-label]');
-  if (label) label.textContent = a.dataset.store === 'ios' ? 'Download on the' : 'Get it on';
-});
-if (STORE_LINKS.ios && STORE_LINKS.android) {
-  const soon = document.querySelector('[data-store-soon]');
-  if (soon) soon.textContent = 'Free on iPhone, Android and in your browser, in English and Arabic.';
+$$('[data-webapp]').forEach(a=>{a.href=WEB_APP_URL});
+$$('[data-store]').forEach(a=>{const url=STORE_LINKS[a.dataset.store];if(!url)return;a.href=url;a.rel='noopener';$('[data-store-label]',a).textContent=a.dataset.store==='ios'?'Download on the':'Get it on'});
+if(STORE_LINKS.ios&&STORE_LINKS.android)$('[data-store-soon]').textContent='Free on iPhone, Android and in your browser, in English and Arabic.';
+
+/* ---- menu and header ---- */
+const top=$('#top'),menu=$('#menu'),drawer=$('#drawer'),hero=$('.hero');
+const setMenu=o=>{drawer.hidden=!o;menu.setAttribute('aria-expanded',o);head()};
+const head=()=>top.classList.toggle('solid',scrollY>=hero.offsetHeight-80||!drawer.hidden);
+menu.onclick=()=>setMenu(drawer.hidden);drawer.onclick=e=>{if(e.target.closest('a'))setMenu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden){setMenu(false);menu.focus()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const id=a.getAttribute('href'),t=$(id);if(!t)return;e.preventDefault();
+  scrollTo({top:id==='#main'?0:t.getBoundingClientRect().top+scrollY-(id==='#how'||id==='#crowd'||id==='#clock'?-2:72),behavior:calm?'auto':'smooth'})});
+
+/* ---- headlines: light line first, heavy line lands 120 ms later ---- */
+$$('h1.two,h2.two').forEach(h=>{h.classList.add('rv');onceSeen(h,()=>h.classList.add('in'),.3)});
+$$('.lim').forEach(l=>onceSeen(l,()=>l.classList.add('in'),.6));
+onceSeen($('#printer'),p=>p.classList.add('in'),.1);
+
+/* ---- take a seat: the dot falls, squashes, settles. The chair gives a little under it. ---- */
+function sit(seat,on,drop=-340){
+  const ball=$('.ball',seat),shade=$('.contact',seat),chair=$('.chair',seat),cs=getComputedStyle(ball),from={transform:cs.transform==='none'?'translateY(0)':cs.transform,opacity:cs.opacity};
+  seat.getAnimations({subtree:true}).forEach(a=>{if(a.id==='sit')a.cancel()});
+  const go=(el,k,o)=>{const a=el.animate(k,{fill:'both',...o});a.id='sit';return a};
+  if(calm){ball.style.opacity=shade.style.opacity=on?1:0;return}
+  if(!on){go(ball,[from,{transform:`translateY(${drop*.5}%)`,opacity:0}],{duration:260,easing:'ease-in'});go(shade,[{opacity:getComputedStyle(shade).opacity},{opacity:0}],{duration:160});return}
+  const start=from.opacity==='1'&&seat.dataset.sat?from:{transform:`translateY(${drop}%)`,opacity:1};seat.dataset.sat=1;
+  go(ball,[{...start,easing:'cubic-bezier(.5,0,.9,.55)'},{transform:'translateY(4%) scale(1.07,.9)',opacity:1,offset:.5,easing:EASE},{transform:'translateY(-9%) scale(.985,1.02)',offset:.7,easing:'cubic-bezier(.5,0,.8,.5)'},{transform:'translateY(1%) scale(1.02,.975)',offset:.86,easing:EASE},{transform:'none',opacity:1}],{duration:840});
+  go(shade,[{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'scale(1.1)',offset:.5},{opacity:.75,transform:'scale(.92)',offset:.7},{opacity:1,transform:'none'}],{duration:840});
+  go(chair,[{transform:'none'},{transform:'none',offset:.48},{transform:'scale(1.014,.978)',offset:.56},{transform:'none'}],{duration:840,easing:'ease-out'});
+}
+/* opening: the cards arrive with the landing */
+if(!calm){$$('.hero .card').forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(18px) scale(.96)'},{opacity:1,transform:'none'}],{duration:500,delay:780+i*110,easing:EASE,fill:'backwards'}));
+  const b=$('#heroBall');b.style.opacity=0;const im=$('#heroSeat .chair');(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>setTimeout(()=>{b.style.opacity='';sit($('#heroSeat'),true)},300))}
+$('#heroBall').onclick=()=>{if(calm)return;const b=$('#heroBall');b.getAnimations().forEach(a=>a.cancel());
+  b.animate([{transform:'none',easing:EASE},{transform:'scale(1.06,.92)',offset:.12,easing:'cubic-bezier(.2,.7,.4,1)'},{transform:'translateY(-62%) scale(.97,1.03)',offset:.45,easing:'cubic-bezier(.6,0,.85,.5)'},{transform:'translateY(3%) scale(1.07,.91)',offset:.76,easing:EASE},{transform:'none'}],{duration:820})};
+{const c=[['lea.b',169.7],['nour.a',174.7],['karim.s',179.7],['lea.b',184.7]];let i=0;const el=$('#hcBid');
+ if(!calm){const t=setInterval(()=>{if(document.hidden||scrollY>hero.offsetHeight)return;const[w,p]=c[i++];el.textContent=`${w} bid ${money(p)}`;el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');if(i===c.length)clearInterval(t)},3200)}}
+
+/* closing: the orange dot takes the blue armchair, once */
+{const s=$('#endSeat');if(!calm){$('.ball',s).style.opacity=$('.contact',s).style.opacity=0;onceSeen(s,()=>{$('.ball',s).style.opacity=$('.contact',s).style.opacity='';sit(s,true,-420)},.45)}}
+
+/* ---- practice round ---- */
+{
+const map=$('#map'),YOU=61,COLS=18,N=107,names=['karim.s','nour.a','rami_k','lea.b','maya.h','jad.t'],home={'karim.s':23,'nour.a':48,'rami_k':84,'lea.b':30,'maya.h':96,'jad.t':9};
+map.innerHTML=Array.from({length:N},(_,i)=>`<i${i===YOU?' class="you"':''}></i>`).join('');
+const dots=$$('i',map),tag=document.createElement('span');tag.className='tag';tag.hidden=true;map.append(tag);
+const bidEl=$('#bid'),sec=$('#sec'),ring=$('#ring'),feed=$('#feed'),btn=$('#bidBtn'),lbl=$('#lbl'),done=$('#done'),chip=$('#chip'),arc=$('.p',ring);
+let bid,left,win,lead,rows,timer,seen=false,over=false,answers,quiet,mine;
+/* a bid: that seat hops and a ripple crosses the room */
+function wave(i,text){
+  const x=i%COLS,y=i/COLS|0;
+  const d=dots[i];tag.textContent=text;tag.hidden=false;
+  const tx=Math.max(0,Math.min(map.clientWidth-tag.offsetWidth,d.offsetLeft+d.offsetWidth/2-tag.offsetWidth/2)),ty=d.offsetTop-44;
+  tag.style.transform=`translate(${tx}px,${ty}px)`;
+  if(calm)return;
+  tag.animate([{opacity:0,transform:`translate(${tx}px,${ty+12}px) scale(.92)`},{opacity:1,transform:`translate(${tx}px,${ty}px)`}],{duration:250,easing:EASE});
+  dots.forEach((e,j)=>{const r=Math.hypot(j%COLS-x,(j/COLS|0)-y);if(r>7)return;const h=j===i?-75:-30*(1-r/7.5);e.getAnimations().forEach(a=>a instanceof CSSTransition||a.cancel());
+    e.animate([{transform:'none'},{transform:`translateY(${h}%)`,offset:.35},{transform:'none'}],{duration:420,delay:r*34,easing:EASE})});
+}
+function draw(){
+  sec.textContent=left;arc.style.strokeDashoffset=100-left/win*100;ring.classList.toggle('hot',left<=3);
+  lbl.textContent=left<=1?'Going twice':left<=3?'Going once':'Current bid';
+  const you=lead==='You';btn.textContent=you?'You have the top bid':'Bid '+money(bid+5);btn.setAttribute('aria-disabled',you);
+}
+function list(){feed.replaceChildren(...rows.slice(0,3).map(([w,p])=>{const li=document.createElement('li');if(w==='You')li.className='me';const b=document.createElement('b');b.textContent=money(p);li.append(document.createElement('i'),w,b);return li}))}
+function place(who){
+  bid+=5;lead=who;rows.unshift([who,bid]);win=left=bid>=175?5:10;bidEl.textContent=money(bid);bidEl.classList.remove('tick');void bidEl.offsetWidth;bidEl.classList.add('tick');
+  list();draw();wave(who==='You'?YOU:home[who],`${who} ${money(bid)}`);
+  /* someone answers your first two bids; after that the room goes quiet */
+  quiet=who==='You'?mine>=3:answers>=5;
+}
+function end(){
+  over=true;clearTimeout(timer);const you=lead==='You';chip.textContent='Closed';chip.classList.add('off');
+  $('#doneT span').textContent=you?'It’s yours at':'Not this time.';$('#doneT b').textContent=you?money(bid):'Yours for $494.';
+  $('#doneS').textContent=you?'Shop price $499. Pay within 24 hours.':`${lead} took it at ${money(bid)}. For 24 hours you can buy it at shop price minus your seat, while stock lasts.`;
+  done.classList.add('on');done.inert=false;map.classList.add('end');dots[you?YOU:home[lead]].classList.add('top');
+  $('#say').textContent=you?`It’s yours at ${money(bid)}.`:`${lead} took it at ${money(bid)}.`;
+}
+function tick(){
+  if(!seen||document.hidden||over)return;left--;
+  if(left<=0){left=0;draw();return end()}
+  const at=win===10?6:3;
+  if(!quiet&&left===at){const c=names.filter(n=>n!==lead&&n!==rows[1]?.[0]);answers++;place(c[(answers*2+mine)%c.length])}else draw();
+  timer=setTimeout(tick,1000);
+}
+const run=()=>{clearTimeout(timer);if(seen&&!over&&!calm)timer=setTimeout(tick,1000)};
+function reset(){
+  bid=164.7;lead='karim.s';rows=[['karim.s',164.7],['nour.a',159.7],['rami_k',154.7]];win=left=10;answers=mine=0;quiet=over=false;
+  chip.textContent='Live';chip.classList.remove('off');done.classList.remove('on');done.inert=true;map.classList.remove('end');dots.forEach(d=>d.classList.remove('top'));tag.hidden=true;bidEl.textContent=money(bid);list();draw();run();
+}
+btn.onclick=()=>{if(lead==='You'||over)return;mine++;place('You');
+  if(calm){if(mine<3){answers++;setTimeout(()=>place('lea.b'),900)}else setTimeout(end,1500)}else run()};
+$('#again').onclick=()=>{reset();btn.focus({preventScroll:true})};
+reset();whileSeen($('#phone'),v=>{seen=v;run()},.35);document.addEventListener('visibilitychange',run);
 }
 
-/* ---- header: turns white once you scroll past the hero; mobile menu ---- */
-(function header() {
-  const top = document.querySelector('[data-top]');
-  const menu = top.querySelector('.top__menu');
-  const drawer = document.getElementById('drawer');
-  const hero = document.querySelector('.hero');
-  const onScroll = () => {
-    const solid = window.scrollY > hero.offsetHeight - 80 || !drawer.hidden;
-    top.classList.toggle('is-solid', solid);
-    top.classList.toggle('is-glass', !solid && window.scrollY > 20);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  menu.addEventListener('click', () => {
-    const open = drawer.hidden;
-    drawer.hidden = !open; menu.setAttribute('aria-expanded', String(open)); onScroll();
-  });
-  drawer.addEventListener('click', (e) => { if (e.target.closest('a')) { drawer.hidden = true; menu.setAttribute('aria-expanded', 'false'); onScroll(); } });
-})();
+/* ---- four steps: scroll picks the step, the scene moves between them (can reverse at any point) ---- */
+const how=$('.how'),stage=$('#stage'),steps=$$('#steps li'),pips=$$('#pips button'),seat=$('#howSeat'),crowd=$('#crowd'),crowdImg=$('#crowdImg'),heroArt=$('#heroArt');
+let step=-1,bidT;
+function setStep(n){
+  if(n===step)return;const was=step;step=n;stage.dataset.s=n;
+  steps.forEach((l,i)=>{l.classList.toggle('on',i===n);l.classList.toggle('up',i<n)});
+  pips.forEach((p,i)=>{p.classList.toggle('on',i===n);p.toggleAttribute('aria-current',i===n)});
+  if(n>0!==was>0||was<0){if(was<0&&n===0){$('.ball',seat).style.opacity=$('.contact',seat).style.opacity=0}else{$('.ball',seat).style.opacity=$('.contact',seat).style.opacity='';if(n===0)delete seat.dataset.sat;sit(seat,n>0,-300)}}
+  clearInterval(bidT);const b=$('#howBid');
+  if(n===2){let p=calm?169.7:154.7;const up=()=>{p+=5;b.textContent=money(p);if(!calm){b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}if(p>=174.7)clearInterval(bidT)};up();if(!calm)bidT=setInterval(up,700)}
+}
+pips.forEach((p,i)=>p.onclick=()=>{const r=how.getBoundingClientRect(),span=how.offsetHeight-innerHeight;scrollTo({top:scrollY+r.top+span*(i+.5)/4,behavior:calm?'auto':'smooth'})});
 
-/* ---- headline: split into words that blur in one by one ---- */
-document.querySelectorAll('[data-words]').forEach((el) => {
-  // Lines marked data-line keep their own line; words still blur in one by one across them.
-  const lines = el.querySelectorAll('[data-line]');
-  const parts = lines.length ? [...lines] : [el];
-  el.setAttribute('aria-label', parts.map((p) => p.textContent.trim()).join(' '));
-  let n = 0;
-  parts.forEach((p) => {
-    const words = p.textContent.trim().split(/\s+/);
-    p.innerHTML = words.map((w, i) => { const k = n++; const d = 100 + [0, 70, 120, 160, 195, 225, 252, 276][Math.min(k, 7)] + Math.max(0, k - 7) * 24; return `<span class="w" aria-hidden="true" style="--i:${k};--wd:${d}ms">${w}${i < words.length - 1 ? ' ' : ''}</span>`; }).join('');
-  });
-});
+onceSeen(stage,()=>stage.classList.add('seen'),.3);
+/* ---- the clock: scroll sets how long you get to answer. At 5 it really counts down. ---- */
+const clock=$('#clock'),pin=$('#clockPin'),secs=$('#secs'),arc5=$('#arc'),WIN=[[20,'At the start'],[15,'After 45 seconds'],[10,'After 90 seconds'],[5,'In the last 45 seconds']];
+let k=-1,cT,pinned=false;
+const face=n=>{secs.textContent=n;arc5.style.strokeDasharray=`${n/20*100} 100`;arc5.style.opacity=n?1:0};
+function setClock(n,on){
+  if(n===k&&on===pinned)return;const moved=n!==k;k=n;pinned=on;clearTimeout(cT);pin.dataset.k=n;
+  if(moved||!on){arc5.classList.remove('step');face(WIN[n][0]);$('#when').textContent=WIN[n][1];if(moved&&!calm){secs.classList.remove('tick');void secs.offsetWidth;secs.classList.add('tick')}}
+  if(n===3&&on&&!calm){let s=5;cT=setTimeout(function f(){arc5.classList.add('step');s=s?s-1:5;face(s);cT=setTimeout(f,s?1000:1600)},1300)}
+}
 
-/* ---- reveal on scroll ---- */
-(function reveal() {
-  const els = document.querySelectorAll('.reveal, [data-clock]');
-  if (reduced || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-  }), { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
-  els.forEach((e) => io.observe(e));
-})();
+let queued=false;
+function frame(){queued=false;head();
+  const r=how.getBoundingClientRect(),span=how.offsetHeight-innerHeight;setStep(Math.max(0,Math.min(3,Math.floor(-r.top/span*4))));
+  const q=clock.getBoundingClientRect(),qs=clock.offsetHeight-innerHeight;setClock(Math.max(0,Math.min(3,Math.floor(-q.top/qs*4))),q.top<innerHeight*.5&&q.bottom>innerHeight*.5);
+  if(calm)return;
+  if(scrollY<hero.offsetHeight&&innerWidth>860)heroArt.style.transform=`translateY(${(scrollY*.12).toFixed(1)}px)`;
+  const c=crowd.getBoundingClientRect();if(c.top<innerHeight&&c.bottom>0){const t=Math.max(0,Math.min(1,(innerHeight*.6-c.top)/(c.height-innerHeight*.4)));crowdImg.style.transform=`scale(${(1+t*t*(innerWidth>860?.5:.15)).toFixed(4)})`}
+}
+addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
 
-/* ---- hero phone rises as you scroll ---- */
-(function rise() {
-  const stage = document.querySelector('[data-rise]');
-  if (!stage || reduced) return;
-  let ticking = false;
-  const update = () => {
-    const y = Math.min(window.scrollY, 600);
-    stage.style.transform = `translateY(${(-y * 0.22).toFixed(1)}px)`;
-    ticking = false;
-  };
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-})();
-
-/* ---- numbers count up ---- */
-(function countUp() {
-  const els = document.querySelectorAll('[data-count]');
-  if (reduced || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (!en.isIntersecting) return;
-    io.unobserve(en.target);
-    const el = en.target, end = +el.dataset.count, pre = el.dataset.prefix || '';
-    if (end === 0) return;
-    const t0 = performance.now(), dur = 1200;
-    const step = (t) => {
-      const k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = pre + Math.round(end * e);
-      if (k < 1) requestAnimationFrame(step);
-    };
-    el.textContent = pre + '0';
-    requestAnimationFrame(step);
-  }), { threshold: 0.6 });
-  els.forEach((e) => io.observe(e));
-})();
-
-/* ---- how it works: the sticky phone changes screen with each step ---- */
-(function story() {
-  const steps = [...document.querySelectorAll('[data-step]')];
-  const screens = [...document.querySelectorAll('[data-screen]')];
-  const dots = [...document.querySelectorAll('.story__dots i')];
-  if (!steps.length) return;
-  const show = (n) => {
-    steps.forEach((s, i) => s.classList.toggle('is-on', i === n));
-    screens.forEach((s, i) => s.classList.toggle('is-on', i === n));
-    dots.forEach((d, i) => d.classList.toggle('is-on', i === n));
-  };
-  if (!('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (en.isIntersecting) show(+en.target.dataset.step);
-  }), { rootMargin: '-45% 0px -45% 0px' });
-  steps.forEach((s) => io.observe(s));
-})();
-
-/* ---- perk cards tilt slightly toward the mouse ---- */
-(function tilt() {
-  if (reduced || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  document.querySelectorAll('[data-tilt]').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.setProperty('--ry', (x * 5).toFixed(2) + 'deg');
-      card.style.setProperty('--rx', (-y * 5).toFixed(2) + 'deg');
-    });
-    card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
-  });
-})();
-
-/* ---- hero phone: a live room that plays on a loop ---- */
-(function liveRoom() {
-  const room = document.querySelector('[data-live]');
-  if (!room) return;
-  const $ = (s) => room.querySelector(s);
-  const bidEl = $('[data-live-bid]'), timeEl = $('[data-live-time]'), ring = $('[data-live-ring]');
-  const feed = $('[data-live-feed]'), btn = $('[data-live-btn]'), label = $('[data-live-label]');
-  const sold = $('[data-live-sold]'), finalEl = $('[data-live-final]'), winnerEl = $('[data-live-winner]'), chip = $('[data-live-chip]');
-
-  const STEP = 5;
-  const BASE = [['K', '#f5b83d', 'karim.s', 164.70], ['N', '#ffc9a8', 'nour.a', 159.70], ['R', '#4fd1a5', 'rami_k', 154.70]];
-  const SCRIPT = [ // who bids, and at which second of the clock
-    { who: 'lea.b', ini: 'L', bg: '#8fb3ff', at: 9 },
-    { who: 'karim.s', ini: 'K', bg: '#f5b83d', at: 6 },
-    { who: 'lea.b', ini: 'L', bg: '#8fb3ff', at: 4 },
-  ];
-  const WINDOWS = [15, 10, 10, 5];
-  const money = (n) => '$' + n.toFixed(2);
-  const row = (ini, bg, who, amt, isNew) => `<li${isNew ? ' class="is-new"' : ''}><span class="av" style="--av:${bg}">${ini}</span>${who}<b>${money(amt)}</b></li>`;
-
-  let bid, n, left, win, last, timer;
-
-  function render() {
-    bidEl.textContent = money(bid);
-    timeEl.textContent = left;
-    ring.style.setProperty('--p', (left / win).toFixed(3));
-    ring.classList.toggle('is-hot', left <= 3);
-    btn.textContent = 'Bid +$' + STEP + ' · ' + money(bid + STEP);
-    label.textContent = n === SCRIPT.length && left <= 3 && left > 0 ? (left <= 1 ? 'Going twice…' : 'Going once…') : 'Current bid';
-  }
-  function reset() {
-    bid = 164.70; n = 0; win = WINDOWS[0]; left = win; last = 'karim.s';
-    feed.innerHTML = BASE.map(([i, c, w, a]) => row(i, c, w, a)).join('');
-    sold.hidden = true; chip.textContent = 'Live'; chip.className = 'chip chip--live';
-    render();
-  }
-  function tick() {
-    left -= 1;
-    const next = SCRIPT[n];
-    if (next && left === next.at) {
-      bid += STEP; n += 1; last = next.who;
-      win = WINDOWS[Math.min(n, WINDOWS.length - 1)]; left = win;
-      feed.insertAdjacentHTML('afterbegin', row(next.ini, next.bg, next.who, bid, true));
-      while (feed.children.length > 3) feed.lastElementChild.remove();
-      bidEl.classList.remove('is-bump'); void bidEl.offsetWidth; bidEl.classList.add('is-bump');
-      document.dispatchEvent(new CustomEvent('bb:bid', { detail: { who: next.who, ini: next.ini, bg: next.bg } }));
-    }
-    if (left <= 0) {
-      left = 0; render();
-      finalEl.textContent = money(bid); winnerEl.textContent = last;
-      sold.hidden = false; chip.textContent = 'Sold'; chip.className = 'chip chip--done';
-      timer = setTimeout(() => { reset(); timer = setTimeout(tick, 900); }, 3600);
-      return;
-    }
-    render();
-    timer = setTimeout(tick, n === SCRIPT.length ? 700 : 420);
-  }
-
-  reset();
-  if (reduced) return;
-  timer = setTimeout(tick, 1400);
-  document.addEventListener('visibilitychange', () => {
-    clearTimeout(timer);
-    if (!document.hidden) timer = setTimeout(tick, 600);
-  });
-})();
-
-/* ---- smooth scrolling for the page's own links ---- */
-(function smoothAnchors() {
-  if (reduced) return;
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    const id = a.getAttribute('href').slice(1);
-    const target = id === 'main' ? document.documentElement : document.getElementById(id);
-    if (!target) return;
-    e.preventDefault();
-    const y = id === 'main' ? 0 : target.getBoundingClientRect().top + window.scrollY - 72;
-    window.scrollTo({ top: y, behavior: 'smooth' });
-    history.pushState(null, '', '#' + id);
-  });
-})();
-
-/* ---- the room: seats under the phone; paddles go up as bids come in; "Have a seat" seats you ---- */
-(function room() {
-  const box = document.querySelector('[data-seats]');
-  if (!box) return;
-  const rows = [6, 8, 10], seats = [];
-  rows.forEach((n) => {
-    const row = document.createElement('div');
-    row.className = 'seats__row';
-    for (let i = 0; i < n; i++) {
-      const s = document.createElement('span');
-      s.className = 'seat';
-      const p = document.createElement('span');
-      p.className = 'pad';
-      s.appendChild(p); row.appendChild(s); seats.push(s);
-    }
-    box.appendChild(row);
-  });
-  const mine = seats[6 + 4]; // middle of the middle row
-  // Each bidder in the phone's live room has a seat; their paddle goes up the moment their bid lands.
-  const seatOf = { 'lea.b': 2, 'karim.s': 17, 'nour.a': 8, 'rami_k': 21 };
-  document.addEventListener('bb:bid', (e) => {
-    const { who, ini, bg } = e.detail;
-    const s = seats[seatOf[who] ?? 1];
-    if (!s || s === mine) return;
-    const p = s.querySelector('.pad');
-    p.textContent = ini; p.style.background = bg;
-    s.classList.remove('is-up'); void s.offsetWidth; s.classList.add('is-up');
-    clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('is-up'), 1400);
-  });
-  const btn = document.querySelector('[data-take-seat]');
-  if (!btn) return;
-  btn.addEventListener('click', () => {
-    mine.classList.add('is-me', 'is-up');
-    mine.querySelector('.pad').textContent = '#047';
-    btn.firstChild.textContent = 'Seat #047 is yours ';
-    const how = document.getElementById('how');
-    setTimeout(() => how && how.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }), reduced ? 0 : 700);
-  });
-})();
+/* ---- money settles ---- */
+const count=(el,a,b,f,ms)=>onceSeen(el,()=>{if(calm)return;const t0=performance.now();(function s(t){const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-(1-k)**3;el.textContent=f(a+(b-a)*e);if(k<1)requestAnimationFrame(s)})(t0)},.8);
+count($('#sum'),499,494,v=>'$'+Math.round(v),1100);count($('#wal'),0,15,money,900);
+}

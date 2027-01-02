@@ -15,4 +15,5 @@ const STORE_LINKS = {
 ```
 
 Every App Store and Google Play button on the page then opens the store, and the
-"Out soon" line changes to "Free on iPhone and Android".
+"coming soon" line changes to "Free on iPhone, Android and in your browser".
+Also update the answer to "Do I need to install the app?" in `index.html`.

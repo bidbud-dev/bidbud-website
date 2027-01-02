@@ -1,10 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BidBud: live auctions for brand-new products</title>
-<meta name="description" content="Have a seat for $5 to $20, bid for free, and the top bidder pays only their last bid. Start in your browser now, or get the app on iPhone and Android.">
+<meta name="description" content="Have a seat for $5 to $20, bid for free, and the top bidder pays only their last bid. Start in your browser now. The iPhone and Android apps are coming soon.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BidBud: live auctions for brand-new products">
 <meta property="og:description" content="Have a seat, bid for free, and the top bidder pays only their last bid.">
@@ -13,388 +13,213 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0a1630">
+<meta name="theme-color" content="#0047bb">
 <link rel="canonical" href="https://bidbud.co/">
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="preload" href="assets/img/home/chair.webp" as="image">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- ============ HEADER ============ -->
-<header class="top" data-top>
-  <div class="wrap top__bar">
+<header class="top" id="top">
+  <div class="wrap bar">
     <a class="logo" href="#main" aria-label="BidBud home">bid<span>b</span>ud<i></i></a>
-    <nav class="top__nav" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#clock">The clock</a>
-      <a href="#perks">Your seat</a>
-      <a href="#faq">Questions</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a><a href="#clock">The clock</a><a href="#crowd">Your seat</a><a href="#faq">Questions</a>
     </nav>
-    <div class="top__actions">
-      <a class="btn btn--ghost top__dl" href="#download">Get the app</a>
-      <a class="btn btn--primary" href="#" data-webapp>Get started <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-    </div>
-    <button class="top__menu" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg>
-    </button>
+    <a class="btn line small app" href="#download">Get the app</a>
+    <a class="btn small" href="https://app-staging.bidbud.co/" rel="noopener" data-webapp>Get started</a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg></button>
   </div>
   <div class="drawer" id="drawer" hidden>
-    <a href="#how">How it works</a>
-    <a href="#clock">The clock</a>
-    <a href="#perks">Your seat</a>
-    <a href="#faq">Questions</a>
-    <a href="#download">Get the app</a>
+    <a href="#how">How it works</a><a href="#clock">The clock</a><a href="#crowd">Your seat</a><a href="#faq">Questions</a><a href="#download">Get the app</a>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- ============ HERO (dark, glowing, Druva-style) ============ -->
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="hero__glow" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="wrap hero__split">
-    <div class="hero__inner">
-      <h1 id="hero-h" class="hero__title" data-words><span data-line>Bid for free</span><span data-line>Pay your price</span></h1>
-      <ul class="hero__facts reveal" style="--d: .5s">
-        <li><mark class="hl">Sealed, not second-hand.</mark></li>
-        <li>Comes with receipts. Literally.</li>
-        <li>Straight to your door.</li>
-        <li>Last paddle up takes it home.</li>
-      </ul>
-      <div class="stores reveal" style="--d: .8s">
-        <a class="store" href="#download" data-store="ios"><img src="assets/icons/apple.svg" alt="" width="20" height="20"><span><small data-store-label>Coming soon to the</small>App Store</span></a>
-        <a class="store" href="#download" data-store="android"><img src="assets/icons/google-play-icon.svg" alt="" width="18" height="20"><span><small data-store-label>Coming soon to</small>Google Play</span></a>
+<!-- 1. Opening -->
+<section class="hero lights" aria-labelledby="h1">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1 id="h1" class="two"><span>Bid for free.</span><b>Pay your price.</b></h1>
+      <p class="lead">Take a seat for $5 to $20. Bidding is free, and the top bidder pays their last bid.</p>
+      <div class="badges">
+        <a href="#download" data-store="ios"><img src="assets/icons/apple.svg" alt="" width="24" height="24"><span><small data-store-label>Coming soon to the</small>App Store</span></a>
+        <a href="#download" data-store="android"><img src="assets/icons/google-play-icon.svg" alt="" width="22" height="24"><span><small data-store-label>Coming soon to</small>Google Play</span></a>
       </div>
+      <p class="fine">18+. Delivery within Lebanon.</p>
     </div>
+    <div class="hero-art" id="heroArt">
+      <div class="seat" id="heroSeat">
+        <i class="floor"></i><img class="chair" src="assets/img/home/chair.webp" alt="A glossy blue armchair with the BidBud dot sitting in it" width="1190" height="1190"><i class="contact"></i>
+        <button class="ball" id="heroBall" type="button" aria-label="Bounce the dot"><img src="assets/img/home/ball-blue.webp" alt="" width="326" height="326"></button>
+      </div>
+      <div class="card c1" aria-hidden="true"><i class="now"></i><span><b id="hcBid">karim.s bid $164.70</b><small>PlayStation 5, example</small></span></div>
+      <div class="card c2" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span><b>$5 seat held</b><small>Taken only if the room fills</small></span></div>
+    </div>
+  </div>
+</section>
 
-    <!-- Phone rises as you scroll (Hole.money-style) -->
-    <div class="hero__right">
-    <div class="hero__stage" data-rise>
-      <div class="float float--a" aria-hidden="true">
-        <span class="av" style="--av:#f5b83d">K</span>
-        <span><b>karim.s bid $164.70</b><small>Next bid within 0:15</small></span>
-      </div>
-      <div class="float float--b" aria-hidden="true">
-        <svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
-        <span><b>$5 seat held</b><small>Charged only when the room fills</small></span>
-      </div>
-      <div class="float float--c" aria-hidden="true">
-        <span class="float__big">$499</span>
-        <span><b>PlayStation 5</b><small>Bidding opened at $149.70</small></span>
-      </div>
-
-      <div class="phone phone--hero" role="img" aria-label="The BidBud app: a live PlayStation 5 room with bids coming in and a shrinking clock">
-        <div class="phone__notch"></div>
-        <div class="phone__screen">
-          <div class="scr scr--live is-on" data-live>
-            <div class="scr__status"><span>9:41</span><span class="scr__icons"></span></div>
-            <div class="app-head">
-              <span class="app-back"></span>
-              <span><b>PlayStation 5</b><small>Room 12 · 107 seats</small></span>
-              <span class="chip chip--live" data-live-chip>Live</span>
-            </div>
-            <div class="live__shot"><img src="assets/img/ps5.webp" alt="" width="416" height="503"></div>
-            <div class="live__card">
-              <div class="live__row">
-                <div><small data-live-label>Current bid</small><b class="live__bid" data-live-bid>$164.70</b></div>
-                <div class="ring" data-live-ring style="--p: .75"><span data-live-time>15</span></div>
-              </div>
-              <ul class="feed" data-live-feed></ul>
-            </div>
-            <span class="app-btn" data-live-btn>Bid +$5 · $169.70</span>
-            <div class="live__sold" data-live-sold hidden>
-              <span class="stamp">Sold</span>
-              <p><b>To <span data-live-winner>lea.b</span> for <span data-live-final>$174.70</span></b>Everyone else paid only their $5 seat.</p>
-            </div>
+<!-- 2. Practice round -->
+<section class="room" id="room" aria-labelledby="h2">
+  <div class="wrap room-in">
+    <div class="room-copy">
+      <h2 id="h2" class="two"><span>Five seconds.</span><b>Anyone?</b></h2>
+      <p class="lead">This room is full and bidding is open. Tap Bid and see who answers.</p>
+      <div class="map" id="map" aria-hidden="true"></div>
+      <p class="key"><span><i class="k you"></i>Your seat</span><span><i class="k"></i>The other 106</span></p>
+    </div>
+    <div class="phone" id="phone">
+      <div class="screen">
+        <div class="stat"><span>9:41</span><span>5G</span></div>
+        <div class="hd"><span><b>PlayStation 5</b><small>Practice room, 107 seats</small></span><em class="chip" id="chip">Live</em></div>
+        <div class="shot"><img src="assets/img/home/ps5.webp" alt="PlayStation 5" width="627" height="760"></div>
+        <div class="panel">
+          <div class="row">
+            <div><small id="lbl">Current bid</small><strong id="bid">$164.70</strong></div>
+            <div class="ring" id="ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle class="p" cx="32" cy="32" r="28" pathLength="100"/></svg><span id="sec">10</span></div>
+          </div>
+          <ul class="feed" id="feed"></ul>
+        </div>
+        <button class="bidbtn" id="bidBtn" type="button">Bid $169.70</button>
+        <div class="done" id="done" inert>
+          <div class="done-in">
+            <img src="assets/img/home/ps5.webp" alt="" width="627" height="760">
+            <p class="two" id="doneT"><span>It’s yours at</span><b>$174.70</b></p>
+            <p id="doneS">Shop price $499</p>
+            <button class="bidbtn white" id="again" type="button">Play again</button>
           </div>
         </div>
       </div>
     </div>
-      <div class="seats" aria-hidden="true" data-seats></div>
-    </div>
-    </div>
-  </section>
+    <p class="fine note">Practice only. No card, no real bids, and the other bidders are made up. In a real room, bids can go above the shop price.</p>
+    <p class="sr" id="say" aria-live="polite"></p>
+  </div>
+</section>
 
-  <!-- ============ STATS STRIP (count up) ============ -->
-  <section class="stats" aria-label="BidBud in numbers">
-    <div class="wrap stats__row">
-      <div class="stat reveal"><b><span data-count="5" data-prefix="$">$5</span></b><span>Seats from</span></div>
-      <div class="stat reveal" style="--d:.08s"><b><span data-count="0" data-prefix="$">$0</span></b><span>To place a bid</span></div>
-      <div class="stat reveal" style="--d:.16s"><b><span data-count="100">100</span>%</b><span>Brand-new products</span></div>
-      <div class="stat reveal" style="--d:.24s"><b><span data-count="3">3</span> min</b><span>Longest a round can run</span></div>
-    </div>
-  </section>
-
-  <!-- ============ PRODUCTS MARQUEE ============ -->
-  <section class="marquee" aria-label="Launch products">
-    <p class="marquee__label">Four rooms open at launch</p>
-    <div class="marquee__track">
-      <ul class="marquee__list">
-        <li><img src="assets/img/iphone-duo.webp" alt="" width="401" height="260" loading="lazy"><span><b>iPhone Duo</b>Shop price $2,199</span></li>
-        <li><img src="assets/img/gold-coin-21k.webp" alt="" width="480" height="480" loading="lazy"><span><b>Gold coin 21K, 8 g</b>Shop price $1,050</span></li>
-        <li><img src="assets/img/abc-gift-card.webp" alt="" width="640" height="467" loading="lazy"><span><b>ABC gift card</b>Shop price $500</span></li>
-        <li><img src="assets/img/ps5.webp" alt="" width="416" height="503" loading="lazy"><span><b>PlayStation 5</b>Shop price $499</span></li>
-      </ul>
-      <ul class="marquee__list" aria-hidden="true">
-        <li><img src="assets/img/iphone-duo.webp" alt="" width="401" height="260" loading="lazy"><span><b>iPhone Duo</b>Shop price $2,199</span></li>
-        <li><img src="assets/img/gold-coin-21k.webp" alt="" width="480" height="480" loading="lazy"><span><b>Gold coin 21K, 8 g</b>Shop price $1,050</span></li>
-        <li><img src="assets/img/abc-gift-card.webp" alt="" width="640" height="467" loading="lazy"><span><b>ABC gift card</b>Shop price $500</span></li>
-        <li><img src="assets/img/ps5.webp" alt="" width="416" height="503" loading="lazy"><span><b>PlayStation 5</b>Shop price $499</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ HOW IT WORKS: sticky phone, screens change as you scroll ============ -->
-  <section class="story" id="how" aria-labelledby="how-h">
-    <div class="wrap">
-      <div class="head reveal">
-        <h2 id="how-h">A room in four steps</h2>
-        <p>Seats pay for the room. Bidding is free.</p>
-      </div>
-      <div class="story__grid">
-        <ol class="story__steps">
-          <li class="step is-on" data-step="0">
-            <span class="step__n">01</span>
-            <h3>Pick a room</h3>
-            <p>Each room sells one brand-new product. The seat price follows the shop price, from $5 to $20.</p>
-          </li>
-          <li class="step" data-step="1">
-            <span class="step__n">02</span>
-            <h3>Have a seat</h3>
-            <p>Your seat fee is held on your card, not charged. It's taken only when the last seat fills.</p>
-          </li>
-          <li class="step" data-step="2">
-            <span class="step__n">03</span>
-            <h3>Bid for free</h3>
-            <p>Bidding opens by surprise within 24 hours, between 10 AM and 10 PM. Each bid adds a small fixed step.</p>
-          </li>
-          <li class="step" data-step="3">
-            <span class="step__n">04</span>
-            <h3>Top bid? Pay your last bid</h3>
-            <p>When nobody answers in time, the top bidder pays their last bid within 24 hours. We deliver within Lebanon.</p>
-          </li>
+<!-- 4. Four steps, told on scroll -->
+<section class="how" id="how" aria-labelledby="h4">
+  <div class="stick lights" id="stage" data-s="0">
+    <div class="wrap how-in">
+      <div class="how-copy">
+        <h2 id="h4">A room in four steps</h2>
+        <ol id="steps">
+          <li class="on"><h3 class="two"><span>Pick</span><b>a room.</b></h3><p>Each room sells one brand-new product. The seat price follows the shop price, from $5 to $20.</p><p class="sr">Shown: PlayStation 5, iPhone 18 Pro, Dyson Supersonic, MacBook Neo, iPhone Duo, eufy Omni E25, Galaxy S26 Ultra, ABC gift card, DJI Mavic 4 Pro and Vespa VXL 150.</p></li>
+          <li><h3 class="two"><span>Have</span><b>a seat.</b></h3><p>Your seat fee is held on your card, not charged. It’s taken only when the last seat fills.</p></li>
+          <li><h3 class="two"><span>Bid</span><b>for free.</b></h3><p>Bidding opens by surprise within 24 hours, between 10 AM and 10 PM. Each bid adds a small fixed step.</p></li>
+          <li><h3 class="two"><span>Top bid?</span><b>It’s yours.</b></h3><p>When nobody answers in time, the top bidder pays their last bid within 24 hours. We deliver within Lebanon.</p></li>
         </ol>
-
-        <div class="story__phone">
-          <div class="phone" role="img" aria-label="App screens for each step: the rooms list, taking a seat, live bidding and the final result">
-            <div class="phone__notch"></div>
-            <div class="phone__screen">
-
-              <!-- 0: rooms list -->
-              <div class="scr is-on" data-screen="0">
-                <div class="scr__status"><span>9:41</span><span class="scr__icons"></span></div>
-                <div class="app-title"><span class="logo logo--sm">bid<span>b</span>ud<i></i></span><span class="app-wallet">Wallet $15</span></div>
-                <div class="tabs"><span class="is-on">Open</span><span>My seats</span><span>Live</span><span>Won</span></div>
-                <ul class="rooms">
-                  <li><img src="assets/img/ps5.webp" alt="" width="416" height="503"><span><b>PlayStation 5</b><small>$5 a seat</small><i class="bar"><i style="width:88%"></i></i></span><em>94/107</em></li>
-                  <li><img src="assets/img/iphone-duo.webp" alt="" width="401" height="260"><span><b>iPhone Duo</b><small>$20 a seat</small><i class="bar"><i style="width:62%"></i></i></span><em>72/116</em></li>
-                  <li><img src="assets/img/gold-coin-21k.webp" alt="" width="480" height="480"><span><b>Gold coin 21K</b><small>$15 a seat</small><i class="bar"><i style="width:45%"></i></i></span><em>36/80</em></li>
-                  <li><img src="assets/img/abc-gift-card.webp" alt="" width="640" height="467"><span><b>ABC gift card</b><small>$10 a seat</small><i class="bar"><i style="width:30%"></i></i></span><em>20/66</em></li>
-                </ul>
-              </div>
-
-              <!-- 1: have a seat -->
-              <div class="scr" data-screen="1">
-                <div class="scr__status"><span>9:41</span><span class="scr__icons"></span></div>
-                <div class="app-head"><span class="app-back"></span><span><b>PlayStation 5</b><small>Room 13</small></span><span class="chip chip--fill">Filling</span></div>
-                <div class="live__shot live__shot--sm"><img src="assets/img/ps5.webp" alt="" width="416" height="503"></div>
-                <div class="sheet">
-                  <div class="sheet__row"><span>Shop price</span><b>$499</b></div>
-                  <div class="sheet__row"><span>Bidding opens at</span><b>$149.70</b></div>
-                  <div class="sheet__row"><span>Seats taken</span><b>94 / 107</b></div>
-                  <i class="bar bar--lg"><i style="width:88%"></i></i>
-                  <p class="sheet__note"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>$5 held on your card. Charged when the room fills.</p>
-                </div>
-                <span class="app-btn">Have a seat · $5</span>
-              </div>
-
-              <!-- 2: live bidding (static copy of the hero room) -->
-              <div class="scr" data-screen="2">
-                <div class="scr__status"><span>9:41</span><span class="scr__icons"></span></div>
-                <div class="app-head"><span class="app-back"></span><span><b>PlayStation 5</b><small>Room 12 · 107 seats</small></span><span class="chip chip--live">Live</span></div>
-                <div class="live__shot"><img src="assets/img/ps5.webp" alt="" width="416" height="503"></div>
-                <div class="live__card">
-                  <div class="live__row">
-                    <div><small>Current bid</small><b class="live__bid">$169.70</b></div>
-                    <div class="ring ring--spin" style="--p:.6"><span>10</span></div>
-                  </div>
-                  <ul class="feed">
-                    <li><span class="av" style="--av:#8fb3ff">L</span>lea.b<b>$169.70</b></li>
-                    <li><span class="av" style="--av:#f5b83d">K</span>karim.s<b>$164.70</b></li>
-                    <li><span class="av" style="--av:#ffc9a8">N</span>nour.a<b>$159.70</b></li>
-                  </ul>
-                </div>
-                <span class="app-btn">Bid +$5 · $174.70</span>
-              </div>
-
-              <!-- 3: won -->
-              <div class="scr" data-screen="3">
-                <div class="scr__status"><span>9:41</span><span class="scr__icons"></span></div>
-                <div class="won">
-                  <div class="won__burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                  <div class="won__shot"><img src="assets/img/ps5.webp" alt="" width="416" height="503"></div>
-                  <p class="won__kicker">You won</p>
-                  <p class="won__price">$174.70</p>
-                  <p class="won__sub">PlayStation 5 · shop price $499</p>
-                  <div class="sheet">
-                    <div class="sheet__row"><span>Pay within</span><b>23:58:10</b></div>
-                    <div class="sheet__row"><span>Deliver to</span><b>Set an address</b></div>
-                  </div>
-                </div>
-                <span class="app-btn">Pay $174.70</span>
-              </div>
-
-            </div>
-          </div>
-          <div class="story__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
-        </div>
+        <div class="pips" id="pips"><button type="button" aria-label="Step 1, pick a room"></button><button type="button" aria-label="Step 2, have a seat"></button><button type="button" aria-label="Step 3, bid for free"></button><button type="button" aria-label="Step 4, it’s yours"></button></div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <span class="pad p1">44</span><span class="pad p3">81</span><span class="pad p4">63</span>
+        <div class="seat" id="howSeat"><i class="floor"></i><img class="chair" src="assets/img/home/chair.webp" alt="" width="1190" height="1190"><i class="contact"></i><div class="ball"><img src="assets/img/home/ball-blue.webp" alt="" width="326" height="326"></div></div>
+        <div class="wall"><i class="t ps"></i><i class="t" style="--c:3;--r:1"><img src="assets/img/home/iphone-18-pro-burgundy.webp" alt="" loading="lazy"></i><i class="t" style="--c:4;--r:1"><img src="assets/img/home/dyson-supersonic-hd08.webp" alt="" loading="lazy"></i><i class="t two2" style="--c:3;--r:3"><img src="assets/img/home/macbook-neo-citrus.webp" alt="" loading="lazy"></i><i class="t" style="--c:4;--r:2"><img src="assets/img/home/iphone-duo.webp" alt="" loading="lazy"></i><i class="t" style="--c:1;--r:3"><img src="assets/img/home/eufy-omni-e25.webp" alt="" loading="lazy"></i><i class="t" style="--c:2;--r:3"><img src="assets/img/home/galaxy-s26-ultra.webp" alt="" loading="lazy"></i><i class="t" style="--c:1;--r:4"><img src="assets/img/home/abc-gift-card.webp" alt="" loading="lazy"></i><i class="t" style="--c:2;--r:4"><img src="assets/img/home/dji-mavic-4-pro.webp" alt="" loading="lazy"></i><i class="t" style="--c:3;--r:2"><img src="assets/img/home/vespa-vxl-150-white.webp" alt="" loading="lazy"></i></div>
+        <img class="g g1" src="assets/img/home/ps5.webp" alt="">
+        <div class="card s1"><span><b>$5 held</b><small>Taken only if the room fills</small></span></div>
+        <div class="card s2"><i class="now"></i><span><small>Current bid</small><strong id="howBid">$159.70</strong></span></div>
+        <div class="card s3"><span><small>PlayStation 5, yours for</small><strong>$174.70</strong><small>Shop price $499</small></span></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ CLOCK (dark band, animated) ============ -->
-  <section class="clock" id="clock" aria-labelledby="clock-h">
-    <div class="clock__glow" aria-hidden="true"></div>
-    <div class="wrap clock__inner">
-      <div class="head head--light reveal">
-        <h2 id="clock-h">The clock gets shorter. The pressure gets real.</h2>
-        <p>Every bid resets the clock. When nobody answers in time, the highest bid takes it. A round never runs past 3 minutes.</p>
+<!-- 5. The clock: one dial, shorter as you scroll -->
+<section class="clock" id="clock" aria-labelledby="h5">
+  <div class="clock-pin" id="clockPin" data-k="0">
+    <i class="heat" aria-hidden="true"></i>
+    <div class="wrap clock-in">
+      <div>
+        <h2 id="h5" class="two"><span>The clock gets shorter.</span><b>The pressure gets real.</b></h2>
+        <p class="lead">Every bid resets the clock. No answer, and it’s gone.</p>
+        <p class="sr">You have 20 seconds to answer a bid at the start, then 15, then 10, and 5 at the end.</p>
       </div>
-      <ol class="clock__steps" data-clock>
-        <li class="reveal"><span class="dial" style="--f:1"><b>60</b><small>sec</small></span><span>Before the first bid</span></li>
-        <li class="reveal" style="--d:.08s"><span class="dial" style="--f:.33"><b>20</b><small>sec</small></span><span>First 45 seconds</span></li>
-        <li class="reveal" style="--d:.16s"><span class="dial dial--warm" style="--f:.25"><b>15</b><small>sec</small></span><span>Next 45 seconds</span></li>
-        <li class="reveal" style="--d:.24s"><span class="dial dial--warm" style="--f:.166"><b>10</b><small>sec</small></span><span>Next 45 seconds</span></li>
-        <li class="reveal" style="--d:.32s"><span class="dial dial--hot" style="--f:.083"><b>5</b><small>sec</small></span><span>Last 45 seconds</span></li>
-      </ol>
-      <ul class="clock__rules reveal">
-        <li>Each bid adds a small fixed step, shown on the button</li>
-        <li>You can't outbid yourself</li>
-        <li>Bids can go above the shop price</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ PERKS: glass cards ============ -->
-  <section class="perks" id="perks" aria-labelledby="perks-h">
-    <div class="wrap">
-      <div class="head reveal">
-        <h2 id="perks-h">Not the top bid? You're still covered</h2>
-        <p>Only one person takes each product home. Every other seat gets something back.</p>
-      </div>
-      <div class="perks__grid">
-        <article class="perk reveal" data-tilt>
-          <div class="perk__art"><img src="assets/img/ps5.webp" alt="" width="416" height="503" loading="lazy">
-            <div class="mini"><div class="mini__row"><span>Shop price</span><b>$499</b></div><div class="mini__row"><span>Your seat</span><b>−$5</b></div><div class="mini__row mini__row--total"><span>You pay</span><b>$494</b></div></div>
-          </div>
-          <h3>Shop price minus your seat</h3>
-          <p>For 24 hours after the auction, buy the item with your seat taken off the price, while stock lasts.</p>
-        </article>
-        <article class="perk reveal" style="--d:.08s" data-tilt>
-          <div class="perk__art"><img src="assets/img/gold-coin-21k.webp" alt="" width="480" height="480" loading="lazy">
-            <div class="mini"><div class="mini__row"><span>Wallet</span><b class="mini__big">$15.00</b></div><div class="mini__row"><span>Gold coin · Room 3</span><b class="up">+$15.00</b></div></div>
-          </div>
-          <h3>Seat back to your wallet</h3>
-          <p>A room with no bids reopens. No bids again, and your seat goes to your wallet, or back to your card.</p>
-        </article>
-        <article class="perk reveal" style="--d:.16s" data-tilt>
-          <div class="perk__art"><img src="assets/img/iphone-duo.webp" alt="" width="401" height="260" loading="lazy">
-            <div class="mini"><div class="mini__row"><span>Bid for me</span><span class="chip chip--live">On</span></div><div class="mini__row"><span>Your limit</span><b>$790</b></div><i class="bar"><i style="width:61%"></i></i></div>
-          </div>
-          <h3>Bid for me, up to your limit</h3>
-          <p>Busy? Set a limit once the room is full. We bid the next step for you and never pass it.</p>
-        </article>
-        <article class="perk reveal" style="--d:.24s" data-tilt>
-          <div class="perk__art"><img src="assets/img/abc-gift-card.webp" alt="" width="640" height="467" loading="lazy">
-            <div class="mini mini--note"><img class="logo-b" src="assets/img/emblem.png" alt="" width="38" height="38"><span><b>It's yours at $165</b>The top bidder didn't pay.</span></div>
-          </div>
-          <h3>The runner-up offer</h3>
-          <p>If the top bidder doesn't pay within 24 hours, the runner-up gets the item at their own last bid.</p>
-        </article>
+      <div class="face" aria-hidden="true">
+        <div class="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="55"/><circle class="p" id="arc" cx="60" cy="60" r="55" pathLength="100"/></svg><div><b id="secs">20</b><span>seconds to answer</span></div></div>
+        <p id="when">At the start</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ FAQ accordion ============ -->
-  <section class="faq" id="faq" aria-labelledby="faq-h">
-    <div class="wrap faq__grid">
-      <div class="head reveal">
-        <h2 id="faq-h">Good to know</h2>
-        <p>Something else on your mind? <a href="mailto:support@bidbud.co">Email our support team</a>.</p>
-      </div>
-      <div class="faq__list">
-        <details class="qa reveal" open><summary>What does a seat cost?</summary><p>$5 for products under $500, $10 up to $999, $15 up to $1,999 and $20 above that.</p></details>
-        <details class="qa reveal"><summary>When is my seat charged?</summary><p>When the last seat is taken. Until then it's a hold on your card, and leaving the room releases it.</p></details>
-        <details class="qa reveal"><summary>What if nobody bids?</summary><p>The room reopens for a second round. If nobody bids then either, your seat fee goes to your BidBud wallet.</p></details>
-        <details class="qa reveal"><summary>Can I move wallet money back to my card?</summary><p>Yes. Ask in the app and we send it back to the card you paid with.</p></details>
-        <details class="qa reveal"><summary>Do I need to install the app?</summary><p>No. Tap Get started at the top of the page to use BidBud in your browser. The iPhone and Android apps are coming soon.</p></details>
-        <details class="qa reveal"><summary>Where do you deliver?</summary><p>Within Lebanon for now. The top bidder sets a delivery address after the auction.</p></details>
-        <details class="qa reveal"><summary>Who can use BidBud?</summary><p>Anyone 18 or older, in English or Arabic. Sign in with your phone number, email, Apple or Google.</p></details>
-      </div>
-    </div>
-  </section>
+<!-- 6. Your seat, one in the crowd -->
+<section class="crowd" id="crowd" aria-labelledby="h6">
+  <div class="crowd-pin"><img id="crowdImg" src="assets/img/home/room.webp" alt="Rows of blue armchairs in a dark room. One is orange, with the dot sitting in it." width="2200" height="1238" loading="lazy">
+    <div class="wrap"><h2 id="h6" class="two"><span>Not the top bid?</span><b>Your seat still counts.</b></h2></div></div>
+</section>
 
-  <!-- ============ FINAL CTA ============ -->
-  <section class="final" id="download" aria-labelledby="final-h">
-    <div class="final__glow" aria-hidden="true"></div>
-    <div class="wrap final__inner">
-      <div class="final__copy">
-        <h2 id="final-h" class="reveal">Have a seat.</h2>
-        <p class="reveal" style="--d:.1s" data-store-soon>Use BidBud in your browser today. The iPhone and Android apps are coming soon, in English and Arabic.</p>
-        <div class="hero__cta reveal" style="--d:.2s">
-        </div>
-        <div class="stores reveal" style="--d:.3s">
-          <a class="store" href="#download" data-store="ios"><img src="assets/icons/apple.svg" alt="" width="20" height="20"><span><small data-store-label>Coming soon to the</small>App Store</span></a>
-          <a class="store" href="#download" data-store="android"><img src="assets/icons/google-play-icon.svg" alt="" width="18" height="20"><span><small data-store-label>Coming soon to</small>Google Play</span></a>
-        </div>
-      </div>
-      <div class="final__phones" aria-hidden="true">
-        <div class="phone phone--tilt-l">
-          <div class="phone__notch"></div>
-          <div class="phone__screen phone__screen--splash"><span class="logo logo--xl">bid<span>b</span>ud<i></i></span><small>Have a seat</small></div>
-        </div>
-        <div class="phone phone--tilt-r">
-          <div class="phone__notch"></div>
-          <div class="phone__screen">
-            <div class="scr is-on">
-              <div class="scr__status"><span>9:41</span><span class="scr__icons"></span></div>
-              <div class="won">
-                <div class="won__shot"><img src="assets/img/gold-coin-21k.webp" alt="" width="480" height="480" loading="lazy"></div>
-                <p class="won__kicker">You won</p>
-                <p class="won__price">$412.50</p>
-                <p class="won__sub">Gold coin 21K · shop price $1,050</p>
-              </div>
-              <span class="app-btn">Pay $412.50</span>
-            </div>
-          </div>
-        </div>
-      </div>
+<!-- 7. What a seat gives back -->
+<section class="perks" id="perks" aria-label="What your seat gives back">
+  <div class="wrap">
+    <p class="lead wide">Only one person takes each product home. Every other seat gets something back.</p>
+    <div class="bento">
+      <article class="pk a"><div class="sum"><span>Shop price <b>$499</b></span><span>Your seat <b>−$5</b></span><strong id="sum">$494</strong></div>
+        <h3>Shop price minus your seat</h3><p>For 24 hours after the auction, buy the item with your seat taken off the price, while stock lasts.</p></article>
+      <article class="pk b"><div class="wal"><small>Wallet</small><strong id="wal">$15.00</strong><span>Gold coin room, seat returned</span></div>
+        <h3>Seat back to your wallet</h3><p>A room with no bids reopens. No bids again, and your seat goes to your wallet, or back to your card.</p></article>
+      <article class="pk c"><div class="lim"><div class="row"><span>Bid for me</span><span>Your limit <b>$790</b></span></div><div class="track"><i></i></div><small>We stop here. Every time.</small></div>
+        <h3>Bid for me, up to your limit</h3><p>Busy? Set a limit once the room is full. We bid the next step for you and never pass it.</p></article>
+      <article class="pk d"><img src="assets/img/home/abc.webp" alt="" width="760" height="553" loading="lazy"><div class="card in"><img src="assets/img/emblem.png" alt="" width="38" height="38"><span><b>It’s yours at $165</b><small>The top bidder didn’t pay.</small></span></div>
+        <h3>The runner-up offer</h3><p>If the top bidder doesn’t pay within 24 hours, the runner-up gets the item at their own last bid.</p></article>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- 8. Receipts -->
+<section class="rec" aria-labelledby="h8">
+  <div class="wrap rec-in">
+    <div><h2 id="h8" class="two"><span>Comes with receipts.</span><b>Literally.</b></h2><p class="lead">Sealed, not second-hand. Every product is new, and it comes straight to your door.</p></div>
+    <div class="printer" id="printer"><i class="slot" aria-hidden="true"></i><div class="feedout"><div class="paper">
+      <span class="logo">bid<span>b</span>ud<i></i></span>
+      <dl><dt>PlayStation 5</dt><dd>1</dd><dt>Factory seal</dt><dd>Intact</dd><dt>Official receipt</dt><dd>Yes</dd><dt>Serial number</dt><dd>Yes</dd><dt>Warranty</dt><dd>Yes</dd><dt>Previous owners</dt><dd>0</dd></dl>
+      <p>To your door, anywhere we deliver in Lebanon.</p></div></div></div>
+  </div>
+</section>
+
+<!-- 9. Questions -->
+<section class="faq" id="faq" aria-labelledby="h9">
+  <div class="wrap faq-in">
+    <div><h2 id="h9" class="two"><span>Good</span><b>to know.</b></h2><p class="lead">Something else on your mind? Email <a href="mailto:support@bidbud.co">support@bidbud.co</a>.</p></div>
+    <div class="qs">
+      <details open><summary>What does a seat cost?</summary><p>$5 for products under $500, $10 up to $999, $15 up to $1,999 and $20 above that.</p></details>
+      <details><summary>When is my seat charged?</summary><p>When the last seat is taken. Until then it’s a hold on your card, and leaving the room releases it.</p></details>
+      <details><summary>How does the clock work?</summary><p>The first bid has 60 seconds to come in. After that, each bid resets the clock: to 20 seconds at the start, then 15, 10 and 5, getting shorter every 45 seconds. A round never runs past 3 minutes. You can’t outbid yourself, and bids can go above the shop price.</p></details>
+      <details><summary>What if nobody bids?</summary><p>The room reopens for a second round. If nobody bids then either, your seat fee goes to your BidBud wallet.</p></details>
+      <details><summary>Can I move wallet money back to my card?</summary><p>Yes. Ask in the app and we send it back to the card you paid with.</p></details>
+      <details><summary>Do I need to install the app?</summary><p>No. Tap Get started at the top of the page to use BidBud in your browser. The iPhone and Android apps are coming soon.</p></details>
+      <details><summary>Where do you deliver?</summary><p>Within Lebanon for now. The top bidder sets a delivery address after the auction.</p></details>
+      <details><summary>Who can use BidBud?</summary><p>Anyone 18 or older, in English or Arabic. Sign in with your phone number, email, Apple or Google.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. The one big orange moment -->
+<section class="final lights" id="download" aria-labelledby="h10">
+  <div class="wrap final-in">
+    <div class="final-copy">
+      <h2 id="h10" class="two"><span>Have</span><b>a seat.</b></h2>
+      <p class="lead" data-store-soon>Use BidBud in your browser today. The iPhone and Android apps are coming soon, in English and Arabic.</p>
+      <div class="acts"><a class="btn" href="https://app-staging.bidbud.co/" rel="noopener" data-webapp>Get started</a></div>
+      <div class="stores"><a data-store="ios"><img src="assets/icons/apple.svg" alt="" width="20" height="20"><span><small data-store-label>Coming soon to the</small>App Store</span></a><a data-store="android"><img src="assets/icons/google-play-icon.svg" alt="" width="18" height="20"><span><small data-store-label>Coming soon to</small>Google Play</span></a></div>
+    </div>
+    <div class="final-art"><div class="seat" id="endSeat"><i class="floor"></i><img class="chair" src="assets/img/home/chair.webp" alt="The blue armchair, with an orange dot taking its seat" width="1190" height="1190"><i class="contact"></i><div class="ball"><img src="assets/img/home/ball-you.webp" alt="" width="326" height="326"></div></div></div>
+  </div>
+</section>
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer class="foot">
-  <div class="wrap foot__grid">
-    <div class="foot__brand">
-      <a class="logo logo--lg" href="#main" aria-label="BidBud home">bid<span>b</span>ud<i></i></a>
-      <p>Have a seat.</p>
-    </div>
-    <div class="foot__col"><h3>App</h3><ul><li><a href="#" data-webapp>Get started</a></li><li><a href="#how">How it works</a></li><li><a href="#clock">The clock</a></li></ul></div>
-    <div class="foot__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li><li><a href="mailto:support@bidbud.co">Email support</a></li></ul></div>
-    <div class="foot__col"><h3>Legal</h3><ul><li><a href="legal.html#terms">Terms</a></li><li><a href="legal.html#privacy">Privacy</a></li><li><a href="legal.html#delete">Delete account</a></li></ul></div>
-    <div class="foot__col"><h3>Contact</h3><ul><li><a href="mailto:hello@bidbud.co">Email the team</a></li><li><a href="mailto:billing@bidbud.co">Billing</a></li></ul></div>
+<footer>
+  <div class="wrap foot">
+    <div><a class="logo" href="#main" aria-label="BidBud home">bid<span>b</span>ud<i></i></a></div>
+    <div><h3>App</h3><a href="https://app-staging.bidbud.co/" rel="noopener" data-webapp>Get started</a><a href="#how">How it works</a><a href="#clock">The clock</a></div>
+    <div><h3>Help</h3><a href="#faq">Questions</a><a href="mailto:support@bidbud.co">support@bidbud.co</a></div>
+    <div><h3>Legal</h3><a href="legal.html#terms">Terms</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#delete">Delete account</a></div>
+    <div><h3>Contact</h3><a href="mailto:hello@bidbud.co">hello@bidbud.co</a><a href="mailto:billing@bidbud.co">billing@bidbud.co</a></div>
   </div>
-  <div class="wrap foot__legal">
-    <span>&copy; 2026 BidBud</span>
-    <span>Apple and Google Play are trademarks of their owners.</span>
-  </div>
+  <div class="wrap legal"><span>© 2027 BidBud</span><span>Bids and bidder names shown are examples.</span><span>Apple and Google Play are trademarks of their owners.</span></div>
 </footer>
-
-<script src="script.js" defer></script>
+<script src="script.js"></script>
 </body>
 </html>
